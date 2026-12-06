@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>FinSync Ji — Personal Finance Companion &amp; Split Expenses</title>
+    <meta name="description" content="FinSync Ji — Manage Money. Simplify Life. Personal finance companion on Android and standalone Split Expenses web workspace for shared groups." />
+    <link rel="canonical" href="https://finsyncji.web.app" />
+    <meta property="og:title" content="FinSync Ji — Personal Finance Companion &amp; Split Expenses" />
+    <meta property="og:description" content="FinSync Ji — Manage Money. Simplify Life. Personal finance companion on Android and standalone Split Expenses web workspace for shared groups." />
+    <meta property="og:url" content="https://finsyncji.web.app" />
+    <meta property="og:image" content="https://finsyncji.web.app/assets/brand-logo.png" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#059669" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="FinSync Ji" />
+    <link rel="apple-touch-icon" href="/assets/brand-logo.png" />
+    <link rel="icon" type="image/png" href="/assets/brand-logo.png" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+      (function() {
+        try {
+          var saved = localStorage.getItem('finsync_web_theme_v1');
+          var isDark = saved === 'dark';
+          var root = document.documentElement;
+          var bg = isDark ? '#020617' : '#f8fafc';
+          if (isDark) {
+            root.classList.add('dark');
+            root.style.colorScheme = 'dark';
+          } else {
+            root.classList.remove('dark');
+            root.style.colorScheme = 'light';
+          }
+          root.classList.remove('theme-black');
+          root.style.backgroundColor = bg;
+          root.setAttribute('data-theme', isDark ? 'dark' : 'light');
+          var metaTheme = document.querySelector('meta[name="theme-color"]');
+          if (metaTheme) {
+            metaTheme.setAttribute('content', bg);
+          }
+        } catch (e) {
+          document.documentElement.classList.remove('dark');
+          document.documentElement.style.backgroundColor = '#f8fafc';
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-emerald-500 selection:text-white min-h-screen">
+    <div id="root"></div>
+    <script type="module" src="/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,33 @@
+:root {
+  color-scheme: light dark;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 2rem 1rem;
+}
+
+main {
+  margin: auto;
+  max-width: 32rem;
+}
+
+h1 {
+  line-height: 1.2;
+}
+
+.install {
+  display: inline-block;
+  padding: .8rem 1.15rem;
+  border-radius: .65rem;
+  background: #047857;
+  color: white;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.install:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}

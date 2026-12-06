@@ -1,0 +1,556 @@
+@import "tailwindcss" source(".");
+@source "../src/components/common/ErrorBoundary.tsx";
+@source "../src/components/profile/RegistrationLegalAcceptance.tsx";
+
+@custom-variant dark (&:is(.dark, .dark *));
+
+@theme {
+  --color-slate-850: #172033;
+}
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Prevent accidental text highlighting during quick taps on interactive UI controls */
+  button,
+  [role="button"],
+  input[type="button"],
+  input[type="submit"],
+  input[type="checkbox"],
+  input[type="radio"],
+  nav,
+  header,
+  .no-select {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+}
+
+/* Tactile Active Touch Feedback for buttons and interactive controls */
+button:active:not(:disabled),
+[role="button"]:active:not([aria-disabled="true"]),
+.btn-tactile:active,
+.interactive-card:active {
+  transform: scale(0.97);
+  opacity: 0.85;
+  transition: transform 0.08s cubic-bezier(0.2, 0, 0, 1), opacity 0.08s ease;
+}
+
+/* Minimum 44x44px touch target area utility */
+.touch-target-44 {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* Beautifully crafted handwriting cursive font utility */
+.font-handwriting {
+  font-family: 'Caveat', 'Dancing Script', 'Brush Script MT', 'Segoe Script', cursive;
+}
+
+/* Responsive Safe Area Insets for System Bars, Notches & Android Navigation Keys */
+:root {
+  --safe-area-top: env(safe-area-inset-top, 0px);
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-area-left: env(safe-area-inset-left, 0px);
+  --safe-area-right: env(safe-area-inset-right, 0px);
+  /* Standard Android M3 NavigationBar height: 56px (3.5rem) */
+  --bottom-nav-height: 3.5rem;
+  /* Content bottom clearance: nav height (56px) + 12px breathing room + safe area inset */
+  --content-bottom-clearance: calc(var(--bottom-nav-height) + 0.75rem + var(--safe-area-bottom, 0px));
+}
+
+.pb-safe {
+  padding-bottom: var(--safe-area-bottom, env(safe-area-inset-bottom, 0px));
+}
+
+.pt-safe {
+  padding-top: var(--safe-area-top, env(safe-area-inset-top, 0px));
+}
+
+/* Precise clearance for the main scrollable content above the fixed bottom navigation bar */
+.pb-nav-clearance {
+  padding-bottom: var(--content-bottom-clearance);
+}
+
+.safe-area-container,
+.app-screen-container,
+.modal-safe-screen {
+  padding-top: var(--safe-area-top, env(safe-area-inset-top, 0px));
+  padding-bottom: var(--safe-area-bottom, env(safe-area-inset-bottom, 0px));
+  padding-left: var(--safe-area-left, env(safe-area-inset-left, 0px));
+  padding-right: var(--safe-area-right, env(safe-area-inset-right, 0px));
+  box-sizing: border-box;
+}
+
+.modal-header-safe {
+  padding-top: calc(0.875rem + var(--safe-area-top, env(safe-area-inset-top, 0px)));
+}
+
+.modal-footer-safe {
+  padding-bottom: calc(0.875rem + var(--safe-area-bottom, env(safe-area-inset-bottom, 0px)));
+}
+
+/* Modal Bottom Sticky Action Bar utility: Ensures action buttons never collide with Android bottom system keys */
+.modal-bottom-actions {
+  padding-bottom: calc(0.875rem + var(--safe-area-bottom, env(safe-area-inset-bottom, 0px)));
+}
+
+/* Dialog Freeze: Freeze background screen when dialog is open without position fixed */
+body.dialog-open {
+  overflow: hidden !important;
+}
+
+/* Keyboard Active Rules: Hide bottom navigation when soft keyboard is open */
+html.keyboard-open .keyboard-hide,
+body.keyboard-open .keyboard-hide,
+.keyboard-open .keyboard-hide {
+  display: none !important;
+}
+
+/* Whenever keyboard appears: strip bottom navigation bar inset while preserving clean button bar padding */
+html.keyboard-open,
+body.keyboard-open {
+  --safe-area-bottom: 0px !important;
+  --content-bottom-clearance: 0px !important;
+}
+
+html.keyboard-open .pb-safe,
+body.keyboard-open .pb-safe,
+.keyboard-open .pb-safe,
+html.keyboard-open .pb-nav-clearance,
+body.keyboard-open .pb-nav-clearance,
+.keyboard-open .pb-nav-clearance,
+html.keyboard-open .modal-safe-screen,
+body.keyboard-open .modal-safe-screen,
+.keyboard-open .modal-safe-screen,
+html.keyboard-open .safe-area-container,
+body.keyboard-open .safe-area-container,
+.keyboard-open .safe-area-container,
+html.keyboard-open .app-screen-container,
+body.keyboard-open .app-screen-container,
+.keyboard-open .app-screen-container,
+html.keyboard-open footer,
+body.keyboard-open footer,
+.keyboard-open footer,
+html.keyboard-open [data-docked-footer],
+body.keyboard-open [data-docked-footer],
+.keyboard-open [data-docked-footer] {
+  padding-bottom: 0px !important;
+}
+
+html.keyboard-open .modal-bottom-actions,
+body.keyboard-open .modal-bottom-actions,
+.keyboard-open .modal-bottom-actions,
+html.keyboard-open .modal-footer-safe,
+body.keyboard-open .modal-footer-safe,
+.keyboard-open .modal-footer-safe {
+  padding-bottom: 0.75rem !important;
+}
+
+
+/* Custom discreet scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
+
+/* Remove ugly tap/focus boxes and column-to-top highlights on Recharts charts */
+.recharts-wrapper,
+.recharts-wrapper *,
+.recharts-surface,
+.recharts-surface *,
+.recharts-responsive-container,
+.recharts-layer,
+.recharts-sector,
+.recharts-rectangle,
+.recharts-bar-rectangle,
+.recharts-bar-rectangles,
+.recharts-pie-sector,
+.recharts-active-bar,
+.recharts-active-dot,
+.recharts-default-tooltip,
+svg,
+svg *,
+path,
+rect,
+circle,
+g {
+  outline: none !important;
+  outline-width: 0 !important;
+  -webkit-tap-highlight-color: transparent !important;
+  -webkit-focus-ring-color: transparent !important;
+  box-shadow: none !important;
+  user-select: none;
+}
+
+svg:focus,
+path:focus,
+rect:focus,
+circle:focus,
+g:focus,
+svg:active,
+path:active,
+rect:active,
+circle:active,
+g:active {
+  outline: none !important;
+  outline-width: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Hide default gray/dark column selection box spanning to the top of bar charts */
+.recharts-tooltip-cursor,
+.recharts-rectangle.recharts-tooltip-cursor,
+.recharts-bar-cursor {
+  fill: transparent !important;
+  stroke: transparent !important;
+  opacity: 0 !important;
+  display: none !important;
+}
+
+/* Print rendering rules for high-fidelity A4 PDF & Print export of reports & charts */
+@page {
+  size: A4 portrait;
+  margin: 10mm 12mm 10mm 12mm;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm 12mm 10mm 12mm;
+  }
+
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+    forced-color-adjust: none !important;
+  }
+
+  *, *::before, *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+    forced-color-adjust: none !important;
+  }
+
+  /* Full-width responsive report containers avoiding margins clipping */
+  .container,
+  .dossier,
+  .report-container,
+  .analysis-report,
+  .export-sheet,
+  .net-worth-dossier,
+  .printable-area,
+  [data-print-container="true"],
+  main,
+  #root {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  /* Full width grid and flex containers so layout stretches cleanly */
+  .summary-grid,
+  .metrics-row,
+  .grid-kpi,
+  .formula-grid,
+  .cards-grid,
+  .stats-grid,
+  .chart-grid {
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  /* Tables styling with clean header repeats and no awkward row breaks */
+  table {
+    width: 100% !important;
+    max-width: none !important;
+    border-collapse: collapse !important;
+    page-break-inside: auto;
+  }
+
+  tr {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    page-break-after: auto;
+  }
+
+  thead {
+    display: table-header-group !important;
+  }
+
+  tfoot {
+    display: table-footer-group !important;
+  }
+
+  th, td {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Avoid cutting cards or charts in half across page breaks */
+  .card,
+  .hero-card,
+  .stat-card,
+  .kpi-card,
+  .section-card,
+  .header,
+  .footer,
+  .footer-stamp,
+  .break-inside-avoid,
+  .no-break {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    break-inside: avoid-page !important;
+    box-shadow: none !important;
+  }
+
+  /* STRICT ZERO-BISECTION: Graphs and charts must NEVER break in the middle */
+  .chart-card,
+  .card.chart-card,
+  .chart-scroll-wrapper,
+  .chart-container,
+  .chart-box,
+  .chart-legend,
+  .print-chart-svg,
+  .full-width-chart-svg,
+  .recharts-responsive-container,
+  .recharts-wrapper,
+  .recharts-surface,
+  canvas,
+  figure,
+  [data-chart],
+  [data-graph] {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    break-inside: avoid-page !important;
+    display: block !important;
+  }
+
+  svg {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  .chart-card strong,
+  .chart-card h3,
+  .chart-card h4,
+  .chart-card p,
+  .card:has(svg) strong,
+  .card:has(.print-chart-svg) strong {
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+
+  h1, h2, h3, h4, h5, h6, .section-title {
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+  
+  svg, svg * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    forced-color-adjust: none !important;
+  }
+
+  svg rect, svg path, svg circle, svg line, svg polygon {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    forced-color-adjust: none !important;
+  }
+
+  .recharts-responsive-container,
+  .recharts-wrapper,
+  .recharts-surface {
+    overflow: visible !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  /* Scaled SVG chart width to fit cleanly within A4 printable width */
+  .print-chart-svg {
+    overflow: visible !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 200px !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    forced-color-adjust: none !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* Hide Interactive Print Controls and Navigation */
+  .no-print,
+  .hide-on-print,
+  button,
+  .print-btn,
+  .print-btn-bar,
+  header:not(.print-header),
+  nav,
+  .bottom-nav {
+    display: none !important;
+  }
+
+  /* Watermark and badge integrity */
+  .pdf-watermark,
+  .watermark {
+    opacity: 0.045 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    forced-color-adjust: none !important;
+    display: flex !important;
+  }
+
+  .badge, .pill {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    forced-color-adjust: none !important;
+  }
+}
+
+/* =========================================================================
+   AMOLED Pure Pitch Black Theme (Black Mode)
+   Optimized for OLED displays with #000000 backgrounds and crisp accents
+   ========================================================================= */
+html.theme-black,
+html[data-theme="black"],
+html.theme-black body,
+html[data-theme="black"] body {
+  background-color: #000000 !important;
+}
+
+html.theme-black .dark\:bg-slate-950,
+html[data-theme="black"] .dark\:bg-slate-950 {
+  background-color: #000000 !important;
+}
+
+html.theme-black .dark\:bg-slate-950\/95,
+html[data-theme="black"] .dark\:bg-slate-950\/95,
+html.theme-black .dark\:bg-slate-950\/90,
+html[data-theme="black"] .dark\:bg-slate-950\/90,
+html.theme-black .dark\:bg-slate-950\/80,
+html[data-theme="black"] .dark\:bg-slate-950\/80,
+html.theme-black .dark\:bg-slate-950\/60,
+html[data-theme="black"] .dark\:bg-slate-950\/60,
+html.theme-black .dark\:bg-slate-950\/50,
+html[data-theme="black"] .dark\:bg-slate-950\/50 {
+  background-color: rgba(0, 0, 0, 0.92) !important;
+}
+
+html.theme-black .dark\:bg-slate-900,
+html[data-theme="black"] .dark\:bg-slate-900 {
+  background-color: #050608 !important;
+}
+
+html.theme-black .dark\:bg-slate-900\/90,
+html[data-theme="black"] .dark\:bg-slate-900\/90,
+html.theme-black .dark\:bg-slate-900\/95,
+html[data-theme="black"] .dark\:bg-slate-900\/95 {
+  background-color: rgba(5, 6, 8, 0.95) !important;
+}
+
+html.theme-black .dark\:bg-slate-900\/80,
+html[data-theme="black"] .dark\:bg-slate-900\/80,
+html.theme-black .dark\:bg-slate-900\/70,
+html[data-theme="black"] .dark\:bg-slate-900\/70,
+html.theme-black .dark\:bg-slate-900\/60,
+html[data-theme="black"] .dark\:bg-slate-900\/60,
+html.theme-black .dark\:bg-slate-900\/50,
+html[data-theme="black"] .dark\:bg-slate-900\/50,
+html.theme-black .dark\:bg-slate-900\/40,
+html[data-theme="black"] .dark\:bg-slate-900\/40 {
+  background-color: rgba(5, 6, 8, 0.85) !important;
+}
+
+html.theme-black .dark\:bg-slate-850,
+html[data-theme="black"] .dark\:bg-slate-850 {
+  background-color: #080a0e !important;
+}
+
+html.theme-black .dark\:bg-slate-800,
+html[data-theme="black"] .dark\:bg-slate-800 {
+  background-color: #0e1117 !important;
+}
+
+html.theme-black .dark\:bg-slate-800\/80,
+html[data-theme="black"] .dark\:bg-slate-800\/80,
+html.theme-black .dark\:bg-slate-800\/70,
+html[data-theme="black"] .dark\:bg-slate-800\/70,
+html.theme-black .dark\:bg-slate-800\/60,
+html[data-theme="black"] .dark\:bg-slate-800\/60,
+html.theme-black .dark\:bg-slate-800\/50,
+html[data-theme="black"] .dark\:bg-slate-800\/50,
+html.theme-black .dark\:bg-slate-800\/40,
+html[data-theme="black"] .dark\:bg-slate-800\/40 {
+  background-color: rgba(14, 17, 23, 0.82) !important;
+}
+
+html.theme-black .dark\:border-slate-800,
+html[data-theme="black"] .dark\:border-slate-800,
+html.theme-black .dark\:border-slate-800\/80,
+html[data-theme="black"] .dark\:border-slate-800\/80,
+html.theme-black .dark\:border-slate-800\/60,
+html[data-theme="black"] .dark\:border-slate-800\/60 {
+  border-color: #161a22 !important;
+}
+
+html.theme-black .dark\:border-slate-700,
+html[data-theme="black"] .dark\:border-slate-700,
+html.theme-black .dark\:border-slate-700\/80,
+html[data-theme="black"] .dark\:border-slate-700\/80 {
+  border-color: #212631 !important;
+}
+
+html.theme-black .bg-white.dark\:bg-slate-900,
+html[data-theme="black"] .bg-white.dark\:bg-slate-900 {
+  background-color: #050608 !important;
+}

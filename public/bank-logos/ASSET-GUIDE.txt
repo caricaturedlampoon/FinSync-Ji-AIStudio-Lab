@@ -1,0 +1,17 @@
+FinSync Ji — combined account asset pack
+
+Use the six original bank SVGs and four individual transparent PNGs as locally bundled image assets. The four PNGs were cropped from the user-approved generated reference sheet, captions excluded, and downscaled to at most 384 px on the longest edge. Display account names as native UI text.
+
+cash.png — Cash
+flipkart-axis.png — Flipkart Axis Card
+axis-rupay.png — Axis RuPay Card
+amazon-pay-icici.png — Amazon Pay ICICI Card
+
+The reference sheet is retained for review, not runtime bundling. The card artwork is an illustrative generated adaptation, not official issuer artwork. No cardholder details or numbers are included. Preserve aspect ratios; use generic fallback icons when needed. Bank/brand permissions for public distribution remain unverified. See REVIEW.txt for original SVG inspection.
+
+SHA-256 (added files):
+f7de7aa7f3864f41fd5ff670e204da893d5f6a0f159d39959cb80f2b335ee6c0  cash.png
+0dc2e6c9e438dc79020c063d83d891451fc5407c25511e804a7363dbdd5d5f80  flipkart-axis.png
+4e469677e13c54689cf8be6c02212d0aa0cb28af3297618e867778f00f450983  axis-rupay.png
+2cd4a5a2c2889e2bc833ed7ed600826c5c35147a01dde26c66ff830928cff951  amazon-pay-icici.png
+58f0ebdff4ee698932190eeee6f7d456a06992f7f14ba97172e8c228880cf62f  reference/finsync_ji_card_collection.png

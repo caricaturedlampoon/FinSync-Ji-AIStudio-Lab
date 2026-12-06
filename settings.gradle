@@ -1,0 +1,1 @@
+throw new GradleException('FinSync Ji builds from android/. Use android/gradlew -p android or open android/ in Android Studio.')

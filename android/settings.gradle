@@ -1,0 +1,12 @@
+include ':app'
+if (new File('./capacitor-cordova-android-plugins').exists() && new File('./capacitor-cordova-android-plugins/build.gradle').exists()) {
+    include ':capacitor-cordova-android-plugins'
+    project(':capacitor-cordova-android-plugins').projectDir = new File('./capacitor-cordova-android-plugins')
+}
+rootProject.name = "Finsync"
+apply from: 'capacitor.settings.gradle'
+
+// Keep the tracked splash plugin fork active after Capacitor regenerates its node_modules mappings.
+project(':capacitor-splash-screen').projectDir = new File(settingsDir, 'capacitor-plugins/splash-screen')
+// Keep the tracked 8.3.1 notification expiry guards across Capacitor sync.
+project(':capacitor-local-notifications').projectDir = new File(settingsDir, 'capacitor-plugins/local-notifications')

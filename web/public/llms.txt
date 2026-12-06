@@ -1,0 +1,14 @@
+# FinSync Ji
+
+FinSync Ji is a personal finance companion and wealth management application for Android with local-first data ownership, paired with a cloud-synced Split Expenses web workspace.
+
+## Official Resources
+- Google Play Store Listing: https://play.google.com/store/apps/details?id=com.finsync.app
+- Official Website & Split Expenses Workspace: https://finsyncji.web.app
+- Help and Guide: https://finsyncji.web.app/help
+- Privacy Policy: https://finsyncji.web.app/privacy
+- Terms of Service: https://finsyncji.web.app/terms
+
+## Core Capabilities
+- Android App: Local-first accounts (bank, cash), running passbooks, income/expense logging, investment portfolio tracking (mutual funds, SIPs, SGBs, bonds, provident funds), debts/loans, budgeting, net worth analytics, biometric security, and optional AES-256 Google Drive encrypted backups.
+- Web Workspace: Standalone real-time Group Expenses / Split Expenses tool compatible with the shared Android group ledger protocol. Supports equal, exact, percentage, shares, and adjustment split modes, multi-payer bills, and canonical group settlements.

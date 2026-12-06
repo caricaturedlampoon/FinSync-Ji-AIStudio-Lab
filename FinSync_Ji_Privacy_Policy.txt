@@ -1,0 +1,129 @@
+FinSync Ji Privacy Policy
+Revision date: 4 December 2026
+Effective date: 4 December 2026
+Developer: Jitendra Singh
+Support and grievance contact: caricaturedlampoon@gmail.com
+Grievance Officer: Jitendra Singh
+Grievance email: caricaturedlampoon@gmail.com
+
+1. Who this policy covers
+
+FinSync Ji is a personal finance and shared expense recordkeeping service designed primarily for India. This policy covers the FinSync Ji Android app, the public website, and the web version of Split Expenses. FinSync Ji supports Indian Rupees (INR) as its only currency. The official website is https://finsyncji.web.app.
+
+The amount of information handled depends on what you use. Reading a public page, keeping an Android ledger, publishing a shared group, and backing up to Google Drive involve different data and destinations.
+
+2. How information is used
+
+FinSync Ji uses information to keep the records you enter, calculate balances and reports, identify your account, manage access and invitations, synchronize changes, help recover records and backups, protect the integrity of shared records, and respond to support or deletion requests. Optional functions use information for the specific action you choose, such as fetching a market quote or preparing a message for another app.
+
+3. Google sign-in and shared-group registration
+
+Google Sign-In provides an account identity through Firebase Authentication. FinSync Ji uses the Firebase user ID (UID) to distinguish accounts and checks that the sign-in comes from Google with a verified email address. The service may receive or store your email, Google display name and profile photo URL when available. FinSync Ji may create or update its own account profile and sign-in record using information from your Google account before shared registration is completed, including registration status, platform, sign-in counts and relevant timestamps. Authentication services handle sign-in credentials and session tokens. You sign in through Google’s interface.
+
+To use shared Group Expenses features, complete your profile with your full name, your verified Google email, and a valid 10-digit Indian mobile number. When you register on Android or the website, you must agree to the Terms of Service and acknowledge this Privacy Policy. A completed registration records that you completed this step. FinSync Ji uses the existing registration status for this purpose. FinSync Ji checks the mobile number’s format. It does not verify ownership of the number by SMS or one-time password (OTP). A phone number supplied or displayed in a profile or group is different from a verified Google identity. You can update supported profile fields in Android Profile. The website supports completing registration and using an existing profile. Local records can be used without completing shared-group registration.
+
+4. Personal finance information on Android
+
+Android keeps your personal finance records primarily in on-device storage. Depending on what you record, those records may include bank and cash accounts, credit cards, account nicknames or identifiers, opening and current balances, income, expenses, transfers, transactions, categories, dates, notes, personal passbooks, contacts, Individual Debts and repayments, loans and instalments, budgets, recurring schedules, calendar entries and reminders. They may also include holdings, trade and subscription records, SIP schedules, prices and valuations, and settings. Reports, analytics and net worth figures are derived from those records.
+
+FinSync Ji saves local app state in device storage, including a local database and storage used by the Android web view. Some data may also be mirrored in app storage for local recovery. Using Group Expenses, also identified in the interface as Split Expenses where necessary, does not publish your private accounts, balances, unrelated transactions, linked payment account, whole passbook, portfolio or Individual Debts. If you ask Android to link a group expense or settlement to your personal ledger, the personal posting and its account linkage stay on the device. The corresponding group record has its own sharing rules. Your personal information may leave the device when you export, share or back it up, and market lookups use the limited request information described below.
+
+During fresh guided setup, suggested bank, cash and credit-card names, illustrative artwork, opening balances, credit limits and outstanding values are initialization conveniences based on your choices. They are not retrieved from or verified by a bank, card issuer or other financial institution. FinSync Ji does not directly connect to those institutions to retrieve balances or execute banking transactions.
+
+Bank names, credit card product names, logos and illustrative card artwork may be displayed solely for identification and account-organization purposes. Their appearance does not imply affiliation, sponsorship, endorsement, partnership or integration with the respective financial institution or card issuer. Illustrative artwork may not be official issuer-provided artwork. Third-party names and trademarks remain the property of their respective owners, and this disclaimer is not a claim that any required permission has been obtained.
+
+5. Group Expenses records and visibility
+
+A local group can be used without publishing it. When you publish or join a shared group, information needed for collaboration is stored in Google Cloud Firestore and synchronized to eligible participants. It can include the group name, description, image or logo, membership and roles, invitation and joining information, expenses, dates, notes, amounts, payers, split allocations, settlements and changes to those records.
+
+Authorized group participants may see or retrieve shared details even where the interface shows a shorter summary. These details can include member names, membership status, account-linked identifiers, and email addresses, phone numbers, profile images or UPI IDs when those fields are present in member records. Shared expense and settlement records show who paid, who shares a cost, how much each person owes or is owed, and related dates and notes. Authorized access can also extend to group activity, membership changes, identity correction requests, and records that document changes, operation receipts or conflicts. Access depends on the record, the account’s relationship to the group, and the group’s lifecycle status. The full private account profile is separate from a shared member record.
+
+6. Information supplied by other people
+
+Someone else may enter a name-only slot or add a name, email address, mobile number or optional UPI ID for a person. A participant can record another member as a payer, beneficiary or party to a settlement, or enter a note that mentions someone. This can happen before that person registers. An unclaimed slot or an entry made by another person does not independently verify their identity, ownership of a phone or UPI ID, agreement to a debt, or completion of a payment. Enter only information you have a right to use. Contact support if information about you is inaccurate or you believe it was added without authority.
+
+7. Contacts, discovery and invitations
+
+Android contact import is optional and starts only when you select it. FinSync Ji opens the phone-specific Android Contacts picker, and the system returns only the one contact you choose, including its name and phone number. FinSync Ji does not request general address-book access, scan the phonebook, or show a custom multi-contact directory. If the picker is unavailable or you cancel, you can enter details manually. The selected contact is reviewed before it is saved locally.
+
+Device-scoped contact identifiers help recognize repeat imports; name and mobile matches suggest possible duplicates, and a merge requires your confirmation. The local contact directory supports Individual Debts and group member matching. Saved contacts are stored on the device until you remove them or reset eligible local data. Optional encrypted Android backups can include saved contact records; existing backup files remain after a local reset until you remove them separately. If you deliberately add or invite a selected contact to a shared group, the member details you enter, such as a name, mobile number or email, may synchronize to Firestore and be visible to authorized group participants. Device contact identifiers are not sent to Firestore. Where contact discovery is available, exact email or mobile matching uses saved contacts and group member information you already have access to. There is no public or unrestricted global directory search by email or phone. Suggested groups can use the account’s private membership index and invitations addressed to its verified email.
+
+Shared groups can use a stable secret link or joining code. Protect these credentials because someone who receives them may be able to attempt to join. With verified Google sign-in, an eligible recipient may see limited group and slot information needed to join. An email invitation may identify the group, inviter, recipient and intended member slot. Matching a slot can use a derived value of a verified email. A mobile match or matching display name does not verify ownership of an account. An invitation addressed to a Google email is handled as a group invitation. FinSync Ji does not need to read your Gmail inbox to provide it.
+
+8. Synchronization and account switching
+
+The app can keep group snapshots and pending changes on the device and retry shared operations when connected. The service stores revisions of shared records, acknowledgements of operations, and information needed to verify changes, resolve conflicting edits and avoid processing the same operation twice. The app may also save progress markers so a device can continue synchronizing. An offline change can be pending, refused or in conflict after reconnecting.
+
+Shared access is tied to the signed-in Firebase account and controlled by membership and access rules. Switching accounts or signing out changes which shared services and records the app can access. It does not itself erase previously stored local copies, private Android ledgers, backups or exports. Protect access to the device or browser profile.
+
+9. Website and browser storage
+
+Public pages can be read without a FinSync account. Firebase Hosting processes ordinary connection information, such as IP address, request timing and browser or device information, when you visit the website. The Android app and website may request Google Fonts resources, which can expose similar connection information to Google. The website can use local storage for display preferences and a service worker for caching website files and resources. On the public legal pages the Android finance ledger and Group Expenses workspace are not opened.
+
+Opening Split Expenses can create browser database records for groups, pending operations, synchronization progress and profile information. Firebase’s services can store authentication state and cache shared information on supported browsers. Temporary page or session state can carry information needed to continue navigation or an invitation. The website provides Group Expenses and related reports, without the Android personal finance, portfolio, or Drive backup workspace. Clearing browser data can remove local groups, pending work, preferences and sign-in state.
+
+10. Android backups, exports and Google Drive
+
+Android supports local encrypted snapshots, encrypted backup files and optional backups to your Google Drive. After startup, the app performs a default daily backup check. You can configure the destination as local storage, Google Drive, both, or disable automatic backups. Authorized automatic Drive uploads use the per-file Google Drive permission named drive.file. Backup functions can create, list, download, restore or delete eligible files. A backup can include personal financial records, contacts, budgets and eligible Group Expenses records. Readable backup metadata can include the creation time, financial record counts, filename and applicable app-managed account identifiers such as an email or UID. Google receives the encrypted backup file, its filename and ordinary file or request metadata. The financial payload is encrypted on the device.
+
+The app uses AES-256-GCM to encrypt the backup payload and PBKDF2-SHA-256 to derive keys that protect the backup encryption key. A custom-password backup requires the chosen password. App-managed backups use app, device and, where applicable, account-based recovery options, so they are not exclusively decryptable by a user-controlled password and are not described as end-to-end encrypted. A compatible copy of FinSync Ji may be able to open an app-managed backup without the original device or Google account. Keep backup files and custom passwords secure and verify which backup and account you are restoring. Current-format backups restore saved budget configuration, including an intentionally empty configuration. An eligible older backup without budget information preserves active monthly budget configuration where available and starts with an empty configuration on a clean installation. A restored copy may differ from current data. Exported CSV, HTML, PDF or other report files are separate from encrypted backups and may be readable by anyone who can open the file.
+
+Signing out, switching accounts, or completing FinSync account deletion clears relevant app-held Drive authorization state. It does not automatically revoke the Google permission or delete Drive or exported files. You can manage the permission in your Google Account and remove files from Drive or the storage location where you saved them.
+
+Supported legacy personal-only backups can restore Android personal records while existing Group Expenses are retained by default. An explicit guarded local reset may be offered only for eligible unpublished local groups; it does not indiscriminately delete shared online groups or committed cloud financial records. Onboarding uses Drive-only restoration, while Android Settings retains local encrypted-file restoration and supported custom-password handling. Backup compatibility, interrupted recovery and unsynchronized local changes can limit what is restored.
+
+11. Investment and market information
+
+When Android looks up market information, saved holdings can trigger refreshes of prices, net asset values (NAVs), historical series, gold quotes or fund search results from AMFI, MFAPI, Yahoo Finance and GoldPrice.dev, depending on the feature and provider availability. A request can include a stock symbol, fund scheme code, search words, quote period, currency or a gold quote identifier, as well as ordinary connection information. These market lookup requests do not submit your private portfolio balances, holdings quantities or trade ledger. Market results can be cached on your device. You can also enter records or values manually where the app supports it.
+
+12. Device access and external apps
+
+On Android, internet and network status support sign-in, sync and online lookups. Local notification access supports reminders such as scheduled payments, instalments or SIP dates. Android can reschedule reminders after a restart and briefly wake the device to deliver them. Reminder details can appear on your device or lock screen according to your settings. Android may use vibration for feedback. Contact selection, document pickers and file-sharing tools give access to a contact or file you choose. Older supported Android versions can require storage access for eligible export or sharing operations.
+
+Shared Group Expenses changes may produce best-effort local notifications when the app processes synchronized data. Delivery depends on the operating system, device, connectivity, permissions and app state; closed-app delivery is not guaranteed. This behavior does not add a separate Firebase push-notification service or new developer-hosted financial-data processing.
+
+FinSync Ji can use an app PIN or Android’s biometric or device credential prompt for local access protection. Android performs biometric verification and returns the result. FinSync Ji does not receive or store your biometric templates. FinSync Ji does not need your banking password, card PIN or UPI PIN to keep a record.
+
+An optional UPI ID is a payment address. Where supplied as a group member detail it can be shared with authorized participants. When you share a reminder or report or open WhatsApp, SMS, email, or another supported application, the receiving service can receive the address, phone number, selected text, invite link, payment details included in the message or file that you choose to share. A payment you make in another application is handled by that application. FinSync Ji records payments you enter and does not handle your funds.
+
+13. Other recipients and security measures
+
+Google provides authentication, Firestore, website hosting, optional Drive and web fonts. Other providers receive the limited information necessary for market lookups or actions you choose. If you submit feedback through Google Forms, Google Forms processes the submission and we receive what you send, such as your contact details and message, to respond. Provide only the information needed for the request. We may disclose information when required by applicable law or a valid legal process.
+
+The service uses encrypted connections for Google services, verified account checks and access controls for shared data. The backup encryption described above does not mean every local record or shared Firestore record is protected by your own backup password. Device and browser access, sharing choices and the security of third-party accounts also matter. The current app and website source do not integrate an advertising SDK, a dedicated usage analytics SDK or a dedicated crash reporting SDK. Hosting and service providers can still process technical information in operating their services. Google’s privacy information is available at https://policies.google.com/privacy.
+
+14. Retention
+
+Local records remain on your device until you remove them, reset or clear app or browser data, or storage is lost. Eligible items in Android’s personal Recycle Bin can be recovered for approximately 30 days unless permanently purged earlier. The app attempts to keep the 14 newest local vault snapshots when saving a snapshot and the 10 newest automatic Drive backup files when an automatic Drive upload succeeds. These are limits by number of files. Cleanup can fail and is separate from account deletion. Copies you export, keep or share can persist independently.
+
+Shared cloud records are retained while needed for active collaboration, history and the lifecycle of the group. Cached information, queued operations and lifecycle records may remain while sync or cleanup is pending. FinSync Ji does not publish a fixed deletion date for every category. Account-specific records, shared history, compact closure records and copies retained by you or others are subject to different deletion rules.
+
+15. Group removal, departure and closure
+
+Archiving or hiding a group changes its visibility, and is different from closing a shared group. An eligible unpublished group can first be moved to a recoverable Deleted view and then permanently removed. When Android offers a choice, you can keep eligible linked personal ledger records or confirm permanent removal of eligible linked records on that device. The website does not remove Android personal ledger entries.
+
+An active participant leaving a shared group with other active members must settle their own balance to INR 0.00. Eligible removal of another member requires the applicable authorization, balance and membership checks. Other members can retain the group’s shared history, including relevant historical entries from people who left or were removed. A prior member can rejoin only when the group and invitation are still eligible and the current membership rules allow it.
+
+A last active member can permanently close an eligible shared group. Remaining allocations may be discarded in the group ledger. Closure invalidates invitations and makes cloud cleanup eligible. Pending synchronization, rejected changes, conflicts and reconciliation checks can delay or block completion. Cleanup removes eligible group records and related invitations and index entries in stages. A compact record of termination and relevant participant identifiers may remain to prevent an old copy or link from reopening the group.
+
+16. Account deletion
+
+On Android, go to Settings or Profile and choose Delete My Account. On the website, use a supported secure browser, choose Delete My Account in your Group Expenses profile, or start at https://finsyncji.web.app/delete-account. You can sign in from that public page to verify an existing registered account. You must confirm the action and reauthenticate with the same Google account. Resolve applicable outstanding group balances, and address pending sync and conflicts where required. An exceptional pending Android personal-ledger operation may require completion in Android before deletion can finish. For groups with other active members, your own balance must be settled before leaving. As the last active member you can close an eligible group under the process described above. The app does not impose a mandatory waiting period for eligible requests. Verification, connectivity and cleanup affect when deletion completes, and an incomplete operation can require a retry. Support can assist where ordinary account deletion cannot be completed.
+
+Successful deletion removes the FinSync Firebase Authentication account, your cloud profile, and covered account-specific records such as membership indexes and notices. FinSync Ji clears eligible account-specific data on the device that performs deletion, including the registered profile cache and eligible shared-group data in that browser when deletion is performed on the website. Legitimate shared history and closure records may remain. Your Google Account, Android-local financial records, records stored exclusively on other devices, independently retained backups, exports, downloaded files, and external banking and payment records remain separate. The public deletion page also provides email assistance at caricaturedlampoon@gmail.com.
+
+17. Privacy choices and applicable rights
+
+Use the app’s available controls to update profile information, manage permissions, sign out or change accounts, remove eligible records, export supported information, manage backups, or request deletion. On Android, Reset to Zero is an intentional native Clear App Data operation. It requires the destructive confirmations and App Lock verification when enabled, erases application-private financial data and preferences, discards unsynchronized local operations, removes local authentication state and app-private backup copies, closes the app and requires a manual relaunch. It does not require outstanding group balances to be settled, does not constitute account deletion, and does not delete existing shared online groups or committed cloud financial records. Unsynchronized changes may be permanently lost. Google Drive backups and externally exported files outside application-private storage are not deleted. After relaunch and successful sign-in, existing authorized shared groups may synchronize through the normal application mechanism. The website’s existing local reset is a separate guarded option for eligible unpublished local groups. Signing out or clearing local storage is separate from submitting an account deletion request. Where applicable law provides a right to access, correct or erase personal data, withdraw consent, or raise a grievance, contact us using the details below. We may verify that a requester is authorized and explain if fulfilling a request affects a feature or if some information must be retained under applicable law. You can also use any complaint or redress process available under applicable law.
+
+18. Teenagers and children
+
+FinSync Ji is intended for people aged 13 and older, including teenagers and students. Registration asks for the information in Section 3. FinSync Ji does not collect a date of birth or an identity document and does not operate an age check or a parental verification flow. Registration acceptance is not parental consent. Applicable child privacy and consent requirements still apply. If you believe that a child’s information was supplied without the authorization required by law, contact us so we can review it.
+
+19. International processing and applicable law
+
+FinSync Ji is designed primarily for India. Google and other providers can process information in the locations where they operate, which may include locations outside India. The service handles personal data subject to applicable Indian law, including provisions of the Digital Personal Data Protection Act, 2023 and related rules as they come into force, and other applicable privacy and consumer protections.
+
+20. Changes, contact and grievances
+
+We will publish changes to this policy on the official website and update the revision information. For privacy questions, corrections or deletion assistance, contact FinSync Ji at caricaturedlampoon@gmail.com. Grievance Officer: Jitendra Singh. Email: caricaturedlampoon@gmail.com. Suggested email subject: Privacy grievance. Grievances will be addressed within one month of receipt, or sooner where applicable law requires. Describe the issue and include only the details needed to identify the request. Do not send account passwords, OTPs, banking credentials, backup passwords or unnecessary financial files.

@@ -1,0 +1,64 @@
+{
+  "hosting": {
+    "target": "group-web",
+    "public": "dist-group-web",
+    "ignore": [
+      "firebase.web.json",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "/join{,/}",
+        "destination": "/index.html"
+      },
+      {
+        "source": "/split/join{,/}",
+        "destination": "/index.html"
+      },
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ],
+    "headers": [
+      {
+        "source": "/.well-known/assetlinks.json",
+        "headers": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Cache-Control", "value": "no-cache" }
+        ]
+      },
+      {
+        "source": "/sw.js",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/finsync-firebase-environment.json",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/{join,split/join}{,/}",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-store"
+          },
+          {
+            "key": "Referrer-Policy",
+            "value": "no-referrer"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "finsync-d4d73"
+  },
+  "targets": {
+    "finsync-d4d73": {
+      "hosting": {
+        "group-web": [
+          "finsyncji"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

@@ -1,0 +1,58 @@
+# Dependencies
+node_modules/
+
+# Generated builds
+build/
+dist/
+dist-group-web/
+coverage/
+test-results/browser-smoke/
+.codex-tmp/
+.codex-tmp-*.png
+.gradle-user/
+dev-dist/
+**/build/
+**/.gradle/
+
+# IDE and temporary files
+.idea/
+.aistudio/
+.artifacts/
+.firebase/
+*.log
+*.tmp
+*~
+
+# Local Android configuration
+local.properties
+**/local.properties
+
+# Environment files
+.env*
+!.env.example
+
+# Signing keys and administrative credentials
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+key.properties
+serviceAccount*.json
+*firebase-adminsdk*.json
+
+# Local backups
+backups/
+*.bak
+
+# Generated Android web assets
+android/app/src/main/assets/public/
+
+# Compiled packages
+*.apk
+*.aab
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini

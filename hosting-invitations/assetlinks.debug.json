@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.finsync.app",
+      "sha256_cert_fingerprints": [
+        "C0:24:43:C8:C5:56:74:2F:36:F2:DF:8D:AF:42:15:52:AD:9F:8D:76:44:71:A9:BE:F2:56:91:FE:2F:6F:99:48"
+      ]
+    }
+  }
+]

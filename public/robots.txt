@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Allow: /help
+Allow: /privacy
+Allow: /terms
+Allow: /split
+Disallow: /split/groups/
+Disallow: /split/join
+Disallow: /join
+Disallow: /delete-account
+
+Sitemap: https://finsyncji.web.app/sitemap.xml

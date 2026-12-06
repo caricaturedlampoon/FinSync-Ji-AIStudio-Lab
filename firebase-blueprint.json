@@ -1,0 +1,289 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile information and application preferences",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID matching request.auth.uid" },
+        "userId": { "type": "string", "description": "Unique user identifier matching request.auth.uid" },
+        "displayName": { "type": "string", "description": "Display name of the user" },
+        "email": { "type": "string", "description": "Verified Google email address of the user" },
+        "emailVerified": { "type": "boolean", "description": "Whether the authenticated Google email is verified" },
+        "mobile": { "type": "string", "pattern": "^[6-9][0-9]{9}$", "description": "Mandatory 10-digit Indian mobile number string without country code" },
+        "registrationCompleted": { "type": "boolean", "description": "True when display name, verified email, and 10-digit Indian mobile are all recorded" },
+        "registeredAt": { "type": "string", "format": "date-time", "description": "Initial profile registration completion timestamp" },
+        "avatarUrl": { "type": "string", "description": "Avatar URL or base64 image identifier" },
+        "currencySymbol": { "type": "string", "description": "Preferred currency symbol (default ₹)" },
+        "theme": { "type": "string", "enum": ["dark", "black", "light", "system"], "description": "UI theme preference" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Document creation timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Document update timestamp" }
+      },
+      "required": ["uid", "createdAt"]
+    },
+    "Account": {
+      "title": "Account",
+      "description": "Financial account such as savings bank, credit card, cash wallet, or demat account",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner user identifier" },
+        "name": { "type": "string", "description": "Account name" },
+        "type": { "type": "string", "enum": ["bank", "credit", "cash", "demat", "wallet", "debt"], "description": "Account classification" },
+        "balance": { "type": "number", "description": "Current balance in INR" },
+        "initialBalance": { "type": "number", "description": "Opening balance in INR" },
+        "icon": { "type": "string", "description": "Icon identifier" },
+        "color": { "type": "string", "description": "Color theme hex code" },
+        "includeInNetLiquid": { "type": "boolean", "description": "Flag indicating inclusion in net liquid wealth total" },
+        "notes": { "type": "string", "description": "Optional notes" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Document creation timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Document update timestamp" }
+      },
+      "required": ["userId", "name", "type", "balance", "createdAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Transaction category for expense or income segregation",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner user identifier" },
+        "name": { "type": "string", "description": "Category name" },
+        "type": { "type": "string", "enum": ["expense", "income"], "description": "Category flow direction" },
+        "icon": { "type": "string", "description": "Icon name identifier" },
+        "color": { "type": "string", "description": "Category tag color" },
+        "order": { "type": "number", "description": "Display order index" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Document creation timestamp" }
+      },
+      "required": ["userId", "name", "type", "createdAt"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Financial income, expense, or transfer ledger entry",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner user identifier" },
+        "amount": { "type": "number", "description": "Transaction value" },
+        "type": { "type": "string", "enum": ["expense", "income", "transfer"], "description": "Transaction classification" },
+        "date": { "type": "string", "description": "Transaction date YYYY-MM-DD" },
+        "note": { "type": "string", "description": "Transaction narrative / notes" },
+        "fromAccountId": { "type": "string", "description": "Originating account ID" },
+        "fromAccountName": { "type": "string", "description": "Originating account name" },
+        "toAccountId": { "type": "string", "description": "Destination account ID for transfers" },
+        "toAccountName": { "type": "string", "description": "Destination account name for transfers" },
+        "categoryId": { "type": "string", "description": "Linked category ID" },
+        "categoryName": { "type": "string", "description": "Linked category name" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Update timestamp" }
+      },
+      "required": ["userId", "amount", "type", "date", "fromAccountId", "createdAt"]
+    },
+    "Holding": {
+      "title": "Holding",
+      "description": "Investment holding in stock, mutual fund, bond, SGB, or PF",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner user identifier" },
+        "symbol": { "type": "string", "description": "Asset ticker / scheme identifier" },
+        "name": { "type": "string", "description": "Asset name" },
+        "assetType": { "type": "string", "enum": ["stock", "mutual_fund", "bond", "sgb", "pf"], "description": "Asset class" },
+        "dematAccountId": { "type": "string", "description": "Linked demat account ID" },
+        "quantity": { "type": "number", "description": "Units or quantity held" },
+        "averageBuyPrice": { "type": "number", "description": "Average unit acquisition cost" },
+        "currentPrice": { "type": "number", "description": "Latest recorded price or NAV" },
+        "lastPriceUpdate": { "type": "string", "format": "date-time", "description": "Timestamp of price update" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Holding creation timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Holding update timestamp" }
+      },
+      "required": ["userId", "symbol", "name", "assetType", "quantity", "averageBuyPrice", "createdAt"]
+    },
+    "Debt": {
+      "title": "Debt",
+      "description": "Personal debt or loan record (lent to someone or borrowed from someone)",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner user identifier" },
+        "personName": { "type": "string", "description": "Name of contact/party" },
+        "type": { "type": "string", "enum": ["lent", "borrowed"], "description": "Debt classification" },
+        "principalAmount": { "type": "number", "description": "Initial lent or borrowed amount" },
+        "currentBalance": { "type": "number", "description": "Outstanding unpaid balance" },
+        "status": { "type": "string", "enum": ["active", "settled"], "description": "Settlement status" },
+        "dueDate": { "type": "string", "description": "Target settlement date" },
+        "notes": { "type": "string", "description": "Context and agreement terms" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Update timestamp" }
+      },
+      "required": ["userId", "personName", "type", "principalAmount", "currentBalance", "status", "createdAt"]
+    },
+    "RecurringSchedule": {
+      "title": "RecurringSchedule",
+      "description": "Scheduled recurring bill, EMI, or subscription",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner user identifier" },
+        "name": { "type": "string", "description": "Schedule name" },
+        "amount": { "type": "number", "description": "Recurring transaction amount" },
+        "type": { "type": "string", "enum": ["expense", "income", "transfer"], "description": "Transaction type" },
+        "frequency": { "type": "string", "enum": ["daily", "weekly", "monthly", "yearly"], "description": "Frequency cadence" },
+        "startDate": { "type": "string", "description": "Schedule activation date" },
+        "nextExecutionDate": { "type": "string", "description": "Next scheduled execution date" },
+        "fromAccountId": { "type": "string", "description": "Account ID" },
+        "isActive": { "type": "boolean", "description": "Active state flag" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" }
+      },
+      "required": ["userId", "name", "amount", "type", "frequency", "startDate", "nextExecutionDate", "fromAccountId", "isActive", "createdAt"]
+    },
+    "MonthlyBudget": {
+      "title": "MonthlyBudget",
+      "description": "Monthly spend cap and category budget limits",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner user identifier" },
+        "monthKey": { "type": "string", "description": "Month in YYYY-MM format" },
+        "totalSpendCap": { "type": "number", "description": "Overall expenditure ceiling" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Update timestamp" }
+      },
+      "required": ["userId", "monthKey", "totalSpendCap", "updatedAt"]
+    },
+    "GroupAccessCredential": {
+      "title": "GroupAccessCredential",
+      "description": "Constant per-group secret link token or joining code shareable by any active group member",
+      "type": "object",
+      "properties": {
+        "credentialKey": { "type": "string", "minLength": 6, "maxLength": 64, "pattern": "^[A-Za-z0-9]{6,64}$", "description": "Unique constant secret link token or joining code" },
+        "credentialType": { "type": "string", "enum": ["link", "code"], "description": "Credential type" },
+        "groupId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,200}$", "description": "Target group identifier" },
+        "groupName": { "type": "string", "minLength": 1, "maxLength": 200, "description": "Target group display name" },
+        "createdByUID": { "type": "string", "description": "UID of group member who registered this constant lookup entry" },
+        "status": { "type": "string", "enum": ["active", "revoked"], "description": "Credential status" },
+        "pendingSlots": { "type": "object", "description": "Map of unclaimed pending member IDs to display names for duplicate prevention" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp" }
+      },
+      "required": ["credentialKey", "credentialType", "groupId", "groupName", "createdByUID", "status", "createdAt"]
+    },
+    "GroupJoinReceipt": {
+      "title": "GroupJoinReceipt",
+      "description": "Atomic membership receipt created when joining a group via its constant secret link or joining code",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Joining user Firebase UID" },
+        "groupId": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,200}$", "description": "Target group identifier" },
+        "memberId": { "type": "string", "description": "Claimed pending slot member ID or new member ID (m_{uid})" },
+        "credentialKey": { "type": "string", "minLength": 6, "maxLength": 64, "description": "Constant link token or joining code presented" },
+        "credentialType": { "type": "string", "enum": ["link", "code"], "description": "Credential type" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100, "description": "Joining user display name" },
+        "email": { "type": "string", "maxLength": 320, "description": "Verified Google account email" },
+        "joinedAt": { "type": "string", "format": "date-time", "description": "Server join timestamp" }
+      },
+      "required": ["uid", "groupId", "memberId", "credentialKey", "credentialType", "displayName", "email", "joinedAt"]
+    },
+    "GroupIndexEntry": {
+      "title": "GroupIndexEntry",
+      "description": "User group membership index entry with assigned role",
+      "type": "object",
+      "properties": {
+        "groupId": { "type": "string", "description": "Target group identifier" },
+        "groupName": { "type": "string", "description": "Display name of the group" },
+        "role": { "type": "string", "enum": ["admin", "member", "viewer"], "description": "Authorized group role" },
+        "joinedAt": { "type": "string", "format": "date-time", "description": "Membership join timestamp" }
+      },
+      "required": ["groupId", "groupName", "role", "joinedAt"]
+    },
+    "SharedGroup": {
+      "title": "SharedGroup",
+      "description": "Shared group root metadata, membership departure tracking, permanent terminal closure state, and leased terminal cleanup state",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Group document ID" },
+        "name": { "type": "string", "description": "Group display name (removed after terminal cleanup compaction)" },
+        "currency": { "type": "string", "description": "ISO currency code" },
+        "createdBy": { "type": "string", "description": "Creator Firebase UID" },
+        "memberUIDs": { "type": "array", "items": { "type": "string" }, "description": "Active authenticated participant UIDs (empty after cleanup compaction)" },
+        "departedMemberUIDs": { "type": "array", "items": { "type": "string" }, "description": "UIDs of members who permanently left or were removed and revoked from cloud access" },
+        "revision": { "type": "integer", "description": "Monotonically incremented group metadata revision" },
+        "isDeleted": { "type": "boolean", "description": "Terminal deleted flag" },
+        "isTerminal": { "type": "boolean", "description": "Permanent terminal closure flag set when last active member closes the group" },
+        "deletionStatus": {
+          "type": "string",
+          "enum": ["active", "terminal", "cleanup_in_progress", "cleanup_complete"],
+          "description": "Cloud group deletion lifecycle status"
+        },
+        "deletedMemberUIDs": { "type": "array", "items": { "type": "string" }, "description": "Participant UIDs who closed or deleted this group" },
+        "cleanupStatus": { "type": "string", "enum": ["pending", "partial", "cleanup_in_progress", "cleanup_complete"], "description": "Distributed terminal cloud cleanup progress state" },
+        "cleanupFenceCounter": { "type": "integer", "description": "Monotonic fence counter incremented on every cleanup lease acquisition or takeover" },
+        "cleanupLease": { "type": "object", "description": "Expiring worker lease (ownerUid, leaseId, fenceToken, acquiredAt, expiresAt) guarding terminal cleanup" },
+        "terminatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp when last active member closed the group" },
+        "terminatedBy": { "type": "string", "description": "UID of the last active member who permanently closed the group" },
+        "terminalReason": { "type": "string", "description": "Reason recorded at permanent terminal closure (e.g. last_member_closed)" }
+      },
+      "required": ["id"]
+    },
+    "GroupInvitation": {
+      "title": "GroupInvitation",
+      "description": "Tokenized group invitation record purged during terminal group cleanup",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "token": { "type": "string" },
+        "groupId": { "type": "string" },
+        "createdByUID": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "revoked"] },
+        "expiresAt": { "type": "integer" }
+      },
+      "required": ["id", "token", "groupId", "createdByUID", "status", "expiresAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Stores individual user profile and settings"
+    },
+    "/users/{userId}/groupIndex/{groupId}": {
+      "schema": "GroupIndexEntry",
+      "description": "User group membership index and role assignments"
+    },
+    "/users/{userId}/accounts/{accountId}": {
+      "schema": "Account",
+      "description": "User bank accounts, cards, and wallets"
+    },
+    "/users/{userId}/categories/{categoryId}": {
+      "schema": "Category",
+      "description": "User expense and income categories"
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": "Transaction",
+      "description": "User transaction history and passbook ledger entries"
+    },
+    "/users/{userId}/holdings/{holdingId}": {
+      "schema": "Holding",
+      "description": "User investment holdings portfolio"
+    },
+    "/users/{userId}/debts/{debtId}": {
+      "schema": "Debt",
+      "description": "User debt and lending entries"
+    },
+    "/users/{userId}/recurring/{recurringId}": {
+      "schema": "RecurringSchedule",
+      "description": "User recurring transactions and bills"
+    },
+    "/users/{userId}/budget/{budgetMonth}": {
+      "schema": "MonthlyBudget",
+      "description": "User monthly budget limits"
+    },
+    "/groups/{groupId}": {
+      "schema": "SharedGroup",
+      "description": "Shared group metadata, permanent terminal closure state, cleanup lease, and permanent compacted terminal tombstone"
+    },
+    "/groupInvitations/{token}": {
+      "schema": "GroupInvitation",
+      "description": "Group invitation tokens purged during terminal cleanup"
+    },
+    "/groupAccessCredentials/{credentialKey}": {
+      "schema": "GroupAccessCredential",
+      "description": "Constant per-group secret link and joining code lookup records"
+    },
+    "/groups/{groupId}/joinReceipts/{uid}": {
+      "schema": "GroupJoinReceipt",
+      "description": "Verified constant secret link / joining code join receipts"
+    }
+  }
+}

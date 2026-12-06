@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+    <title>FinSync Ji - Log Split Track Analyse Grow</title>
+    <meta name="description" content="FinSync Ji - Offline-first Personal Finance & Investment Tracker. Log Split Track Analyse Grow. Tailored for Indian Rupee notation, bank passbooks, portfolio management, debt ledgers, and scheduled transactions." />
+    <meta property="og:title" content="FinSync Ji - Log Split Track Analyse Grow" />
+    <meta property="og:description" content="FinSync Ji - Offline-first Personal Finance & Investment Tracker. Log Split Track Analyse Grow. Tailored for Indian Rupee notation, bank passbooks, portfolio management, debt ledgers, and scheduled transactions." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#f8fafc" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="FinSync Ji" />
+    <link rel="apple-touch-icon" href="./assets/aistudio/app_logo.png" />
+    <link rel="icon" type="image/png" href="./assets/aistudio/app_logo.png" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+      (function() {
+        var theme;
+        try {
+          var stored = localStorage.getItem('finsync_store_v1') || localStorage.getItem('expense_manager_store_v1') || localStorage.getItem('expense_manager_v2');
+          if (stored) {
+            var parsed = JSON.parse(stored);
+            theme = parsed && parsed.settings && parsed.settings.theme;
+          }
+        } catch (e) {
+          // Use the default Light theme if stored settings cannot be read.
+        }
+        var isBlack = theme === 'black';
+        var isDark = isBlack || theme === 'dark' ||
+          (theme === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var root = document.documentElement;
+        var bg = isBlack ? '#000000' : (isDark ? '#090d16' : '#f8fafc');
+        root.classList.toggle('dark', Boolean(isDark));
+        root.classList.toggle('theme-black', isBlack);
+        root.style.colorScheme = isDark ? 'dark' : 'light';
+        root.style.setProperty('--app-bg', bg);
+        root.style.backgroundColor = bg;
+        root.setAttribute('data-theme', isBlack ? 'black' : (isDark ? 'dark' : 'light'));
+        var metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+          metaTheme.setAttribute('content', bg);
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-[var(--app-bg,#f8fafc)] text-slate-900 dark:text-slate-100 antialiased selection:bg-emerald-500 selection:text-white min-h-screen">
+    <div id="root"></div>
+    <script type="module" src="./src/main.tsx"></script>
+  </body>
+</html>

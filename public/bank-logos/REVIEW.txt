@@ -1,0 +1,19 @@
+FinSync Ji — bank symbol pack
+Six user-supplied SVGs, preserved byte-for-byte.
+Reported collection: https://github.com/praveenpuglia/indian-banks
+Upstream provenance and trademark permissions have not been independently verified.
+
+Review: all six parsed with defusedxml and rendered successfully with CairoSVG.
+Only SVG paths, groups, definitions and internal clipping paths were found.
+No scripts, event handlers, external references, embedded raster images or foreignObject elements found.
+This is a static inspection, not a guarantee of security.
+Use as local image assets (img), not injected markup. Preserve aspect ratio.
+Bank trademarks belong to their respective owners. Verify permission before public distribution.
+
+SHA-256:
+b22f3cf1f9927ce8cb65a995f23a9963e9c1e298a4fb063d7ef7d8d721b9bd44  axis.svg
+34f1e74edce7573b1d527c95bfda2762f7718b1a997e466c8d225097c7a6111c  hdfc.svg
+0a4cdb5d1c13885d0f37b0dde02aae53bf8cc38aeb9cfa67f1dfe96d51810b80  icici.svg
+030c8077ef395eeefda7a4da35c5506e990df3a700a44bfa5e3ef2bf9a021ce4  kotak.svg
+815a32e03177aa89d7c291087db435196605fc1d3fa3368e91ccff5e2ff35d1b  pnb.svg
+96f9795952ed4ae6e877e60b97c496e44e73824ba4da74d22cc69c3d87722d69  sbi.svg

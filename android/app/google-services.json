@@ -1,0 +1,63 @@
+{
+  "project_info": {
+    "project_number": "134746432717",
+    "project_id": "finsync-d4d73",
+    "storage_bucket": "finsync-d4d73.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:134746432717:android:d933916695f1afd96cb584",
+        "android_client_info": {
+          "package_name": "com.finsync.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "134746432717-4fbilbg7bbn6eftt37kvvg5gapi4ru1b.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.finsync.app",
+            "certificate_hash": "83d8e01f5031d6302ac749c7fe655e504dbf8298"
+          }
+        },
+        {
+          "client_id": "134746432717-fvcbieuqdpth6hm60jvtb2drpmae4udj.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.finsync.app",
+            "certificate_hash": "0b1334208a91e92f88c46bbbd4f564f77a76792d"
+          }
+        },
+        {
+          "client_id": "134746432717-je21enknt6r6fv2n6plki3lpm9do6svm.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.finsync.app",
+            "certificate_hash": "e65cf3c4dc4a02dc66350ef33b8fe04f109e07ce"
+          }
+        },
+        {
+          "client_id": "134746432717-s63dl0001oqf9ar4u3ip614j8iukdkd4.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCc92F8lXW4CBB6-E6Y4YxkLCTHSwTOtAo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "134746432717-s63dl0001oqf9ar4u3ip614j8iukdkd4.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

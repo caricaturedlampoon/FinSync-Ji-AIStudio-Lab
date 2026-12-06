@@ -1,0 +1,1072 @@
+{
+  "schemaVersion": 1,
+  "androidGitBaseline": "08db6ee39667b05e1fd4a689a9b203a3f1800c00",
+  "comparisonScope": "Regular files in the original src directories, including existing tests and source assets. Native Android files and public assets counted separately. Generated builds, Gradle caches, and dependencies excluded.",
+  "counts": {
+    "androidSourceFiles": 244,
+    "nativeAndroidAppTrackedFiles": 39,
+    "originalWebsiteSourceFiles": 83,
+    "sharedRelativePaths": 69,
+    "byteIdenticalRelativePaths": 14,
+    "changedRelativePaths": 55,
+    "baselineWebsiteOnly": 14,
+    "baselineAndroidOnly": 175,
+    "directlyShared": 51,
+    "emittedSharedSources": 43,
+    "separateWebsiteSourceVariants": 17,
+    "unnecessaryWebsiteCopiesEliminated": 33,
+    "olderWebsiteCopiesReplaced": 24,
+    "identicalWebsiteCopiesEliminated": 9,
+    "websiteExclusiveFiles": 19,
+    "originalWebsiteExclusiveFilesRetained": 12,
+    "androidSourceFilesOutsideWebsite": 175,
+    "sharedPublicAssets": 3,
+    "preservedAndroidFiles": 440
+  },
+  "preservedAndroidManifestSha256": "162d58c017366b784ef912b10430c0a417432b7a9fae900cb74fa0c02478c04b",
+  "exactMatches": [
+    "src/assets/appLogoBase64.ts",
+    "src/components/common/ErrorBoundary.tsx",
+    "src/groupExpenseRepository/expenseSyncCheckpoint.ts",
+    "src/groupExpenseRepository/migrationEngine.test.ts",
+    "src/groupExpenseRepository/migrationEngine.ts",
+    "src/groupExpenseRepository/repositoryNotifications.test.ts",
+    "src/services/firebase/expenseIngestion.ts",
+    "src/services/firebase/expensePublication.test.ts",
+    "src/services/firebase/expenseWire.test.ts",
+    "src/services/firebase/firebaseConfig.ts",
+    "src/utils/fifoCalculator.ts",
+    "src/utils/htmlEscape.ts",
+    "src/utils/safeMathParser.ts",
+    "src/utils/smsHelper.ts"
+  ],
+  "shared": [
+    {
+      "path": "src/components/common/ErrorBoundary.tsx",
+      "websiteImportLocations": [
+        "web/WebApp.tsx"
+      ],
+      "originalWebsiteComparison": "byte-identical",
+      "usage": "website-production-bundle"
+    },
+    {
+      "path": "src/components/profile/RegistrationLegalAcceptance.tsx",
+      "websiteImportLocations": [
+        "web/components/profile/RegistrationForm.tsx"
+      ],
+      "originalWebsiteComparison": "new-shared-source",
+      "usage": "website-production-bundle"
+    },
+    {
+      "path": "src/groupExpenseRepository/domain.ts",
+      "websiteImportLocations": [
+        "src/groupExpenseRepository/groupDeletion.ts",
+        "src/groupExpenseRepository/indexedDbRepository.ts",
+        "src/groupExpenseRepository/repository.ts",
+        "src/hooks/groupExpenseUiRepository.ts",
+        "src/hooks/useGroupExpenses.ts",
+        "src/services/backupGroupReconciliation.ts",
+        "src/services/firebase/cloudGroupDeletion.ts",
+        "src/services/firebase/constantInvitation.ts",
+        "src/services/firebase/expensePublication.ts",
+        "src/services/firebase/expenseWire.ts",
+        "src/services/firebase/groupPublication.ts",
+        "src/services/firebase/groupSyncBridge.ts",
+        "src/services/firebase/identityCorrectionService.ts",
+        "src/services/firebase/outboxWorker.ts",
+        "src/utils/groupAccountingProjection.ts",
+        "web/components/debts/GroupDetailView.tsx"
+      ],
+      "originalWebsiteComparison": "different",
+      "usage": "website-type-check-or-tree-shaken"
+    },
+    {
+      "path": "src/groupExpenseRepository/expenseSyncCheckpoint.ts",
+      "websiteImportLocations": [
+        "src/groupExpenseRepository/indexedDbRepository.ts",
+        "src/services/firebase/groupSyncBridge.ts"
+      ],
+      "originalWebsiteComparison": "byte-identical",
+      "usage": "website-production-bundle"
+    },
+    {
+      "path": "src/groupExpenseRepository/groupDeletion.ts",
+      "websiteImportLocations": [
+        "src/hooks/useGroupExpenses.ts",
+        "src/services/firebase/outboxWorker.ts",
+        "web/context/GroupExpenseContext.tsx",
+        "web/services/firebase/browserAccountDeletion.ts"
+      ],
+      "originalWebsiteComparison": "android-addition",
+      "usage": "website-production-bundle"
+    },
+    {
+      "path": "src/groupExpenseRepository/indexedDbRepository.ts",
+      "websiteImportLocations": [
+        "src/hooks/useGroupExpenses.ts",
+        "src/services/firebase/emailSlotInviteService.ts",
+        "src/services/firebase/expenseIngestion.ts",
+        "src/services/firebase/expenseWire.ts",
+        "src/services/firebase/groupPublication.ts",
+        "src/services/firebase/groupSyncBridge.ts",
+        "src/services/firebase/invitationService.ts",
+        "src/services/firebase/outboxWorker.ts",
+        "web/components/debts/GroupDetailView.tsx",
+        "web/context/GroupExpenseContext.tsx",
+        "web/services/firebase/browserAccountDeletion.ts"
+      ],
+      "originalWebsiteComparison": "different",
+      "usage": "website-production-bundle"
+    },
+    {
+      "path": "src/groupExpenseRepository/repository.ts",
+      "websiteImportLocations": [
+        "src/groupExpenseRepository/groupDeletion.ts",
+        "src/groupExpenseRepository/indexedDbRepository.ts",
+        "src/hooks/groupExpenseUiRepository.ts",
+        "src/services/backupGroupReconciliation.ts",
+        "src/services/firebase/accountLifecycle.ts",
+        "src/services/firebase/cloudGroupDeletion.ts",
+        "src/services/firebase/expenseIngestion.ts",
+        "src/services/firebase/expensePublication.ts",
+        "src/services/firebase/expenseWire.ts",
+        "src/services/firebase/groupPublication.ts",
+        "src/services/firebase/groupRepository.ts",
+        "src/services/firebase/groupSyncBridge.ts",
+        "src/services/firebase/identityCorrectionService.ts",
+        "src/services/firebase/outboxWorker.ts",
+        "src/services/firebase/sharedInvitationClaim.ts",
+        "src/utils/groupAccountingProjection.ts"
+      ],
+      "originalWebsiteComparison": "different",
+      "usage": "website-production-bundle"
+    },
+    {
+      "path": "src/hooks/groupExpenseUiRepository.ts",
+      "websiteImportLocations": [
+        "src/hooks/useGroupExpenses.ts",
+        "src/services/firebase/groupSyncBridge.ts",
+        "src/services/firebase/invitationService.ts",
+        "src/services/firebase/sharedInvitationClaim.ts",
+        "src/utils/groupAccountingProjection.ts"
+      ],
+      "originalWebsiteComparison": "different",
+      "usage": "website-production-bundle"
+    },
+    {
+      "path": "src/hooks/useGroupExpenses.ts",
+      "websiteImportLocations": [
+        "web/context/GroupExpenseContext.tsx"
+      ],
+      "originalWebsiteComparison": "different",
+      "usage": "website-production-bundle"
+    },
+    {
+      "path": "src/services/backupGroupReconciliation.ts",
+      "websiteImportLocations": [
+        "src/hooks/useGroupExpenses.ts"
+      ],
+      "originalWebsiteComparison": "android-addition",
+      "usage": "website-production-bundle"
+    },
+    {
+      "path": "src/services/firebase/accountLifecycle.ts",
+      "websiteImportLocations": [
+        "web/pages/SplitAppRoot.tsx",
+        "web/components/profile/BrowserAccountDeletionPanel.tsx",
+        "web/services/firebase/browserAccountDeletion.ts",
+        "web/services/firebase/browserAccountDeletionLock.ts"
+      ],
+      "originalWebsiteComparison": "android-addition",
+      "usage": "website-production-bundle"
+    },
+    {
+      "path": "src/services/firebase/authService.ts",
+      "websiteImportLocations": [
+        "src/hooks/useGroupExpenses.ts",
+        "src/services/backupGroupReconciliation.ts",
+        "src/services/firebase/accountLifecycle.ts",
+        "src/services/firebase/cloudGroupDeletion.ts",
+        "src/services/firebase/emailSlotInviteService.ts",
+        "src/services/firebase/groupPublication.ts",
+        "src/services/firebase/groupRepository.ts",
+        "src/services/firebase/groupSyncBridge.ts",
+        "src/services/firebase/identityCorrectionService.ts",
+        "src/services/firebase/invitationService.ts",
+        "src/services/firebase/outboxWorker.ts",
+        "src/services/firebase/removalNoticeService.ts",
+        "src/services/firebase/suggestedGroups.ts",
+        "web/components/debts/GroupDetailView.tsx",
+        "web/components/debts/JoinGroupView.tsx",
+        "web/components/profile/RegistrationForm.tsx",
+        "web/context/GroupExpenseContext.tsx",
+        "web/pages/SplitAppRoot.tsx",
+        "web/services/firebase/browserGoogleAuth.ts",
+        "web/services/firebase/browserAccountDeletion.ts"
+      ],
+      "originalWebsiteComparison": "different",
+      "usage": "website-production-bundle"
+    },
+    {
+      "path": "src/services/firebase/cloudGroupDeletion.ts",
+      "websiteImportLocations": [
+        "src/hooks/useGroupExpenses.ts",
+        "src/services/firebase/accountLifecycle.ts",
+        "src/services/firebase/groupPublication.ts",
+        "src/services/firebase/outboxWorker.ts",
+        "web/context/GroupExpenseContext.tsx",
+        "web/services/firebase/browserAccountDeletion.ts"
+      ],
+      "originalWebsiteComparison": "android-addition",
+      "usage": "website-production-bundle"
+    },
+    {
+      "path": "src/services/firebase/cloudLifecycleFlags.json",
+      "websiteImportLocations": [
+        "src/services/firebase/cloudGroupDeletion.ts"
+      ],
+      "originalWebsiteComparison": "android-addition",
+      "usage": "website-production-bundle"
+    },
+    {
+      "path": "src/services/firebase/constantInvitation.ts",
+      "websiteImportLocations": [
+        "src/services/firebase/groupPublication.ts",
+        "src/services/firebase/invitationService.ts"
+      ],
+      "originalWebsiteComparison": "different",
+      "usage": "website-production-bundle"
+    },
+    {
+      "path": "src/services/firebase/emailSlotInviteService.ts",
+      "websiteImportLocations": [
+        "src/hooks/useGroupExpenses.ts",
+        "src/services/firebase/groupPublication.ts"
+      ],
+      "originalWebsiteComparison": "android-addition",
+      "usage": "website-production-bundle"
+    },
+    {
+      "path": "src/services/firebase/expenseIngestion.ts",
+      "websiteImportLocations": [
+        "src/hooks/useGroupExpenses.ts",
+        "src/services/firebase/cloudGroupDeletion.ts",
+        "src/services/firebase/groupSyncBridge.ts",
+        "src/services/firebase/outboxWorker.ts"
+      ],
+      "originalWebsiteComparison": "byte-identical",
+      "usage": "website-production-bundle"
+    },
+    {
+      "path": "src/services/firebase/expensePublication.ts",
+      "websiteImportLocations": [
+        "src/services/firebase/outboxWorker.ts"
+      ],
+      "originalWebsiteComparison": "different",
+      "usage": "website-production-bundle"
+    },
+    {
+      "path": "src/services/firebase/expenseWire.ts",
+      "websiteImportLocations": [
+        "src/services/firebase/expenseIngestion.ts",
+        "src/services/firebase/expensePublication.ts",
+        "src/services/firebase/groupPublication.ts",
+        "src/services/firebase/groupSyncBridge.ts"
+      ],
+      "originalWebsiteComparison": "different",
+      "usage": "website-production-bundle"
+    },
+    {
+      "path": "src/services/firebase/financialRevision.ts",
+      "websiteImportLocations": [
+        "src/services/firebase/expensePublication.ts",
+        "src/services/firebase/groupPublication.ts"
+      ],
+      "originalWebsiteComparison": "android-addition",
+      "usage": "website-production-bundle"
+    },
+    {
+      "path": "src/services/firebase/firebaseConfig.ts",
+      "websiteImportLocations": [
+        "src/hooks/useGroupExpenses.ts",
+        "src/services/backupGroupReconciliation.ts",
+        "src/services/firebase/accountLifecycle.ts",
+        "src/services/firebase/authService.ts",
+        "src/services/firebase/cloudGroupDeletion.ts",
+        "src/services/firebase/emailSlotInviteService.ts",
+        "src/services/firebase/groupRepository.ts",
+        "src/services/firebase/groupSyncBridge.ts",
+        "src/services/firebase/identityCorrectionService.ts",
+        "src/services/firebase/invitationService.ts",
+        "src/services/firebase/outboxWorker.ts",
+        "src/services/firebase/removalNoticeService.ts",
+        "src/services/firebase/suggestedGroups.ts",
+        "src/services/firebase/userTracker.ts",
+        "src/services/googleAuthService.ts",
+        "web/components/profile/RegistrationForm.tsx",
+        "web/context/GroupExpenseContext.tsx",
+        "web/services/firebase/browserGoogleAuth.ts",
+        "web/components/profile/BrowserAccountDeletionPanel.tsx",
+        "web/services/firebase/browserAccountDeletion.ts"
+      ],
+      "originalWebsiteComparison": "byte-identical",
+      "usage": "website-production-bundle"
+    },
+    {
+      "path": "src/services/firebase/firebaseEnvironment.ts",
+      "websiteImportLocations": [
+        "src/groupExpenseRepository/indexedDbRepository.ts",
+        "src/services/firebase/firebaseConfig.ts",
+        "src/services/firebase/outboxWorker.ts",
+        "src/services/invitationLinks.ts",
+        "src/services/nativeGoogle.ts",
+        "web/context/GroupExpenseContext.tsx",
+        "web/pages/SplitAppRoot.tsx",
+        "src/components/profile/RegistrationLegalAcceptance.tsx"
+      ],
+      "originalWebsiteComparison": "different",
+      "usage": "website-production-bundle"
+    },
+    {
+      "path": "src/services/firebase/groupPublication.ts",
+      "websiteImportLocations": [
+        "src/services/firebase/expenseIngestion.ts",
+        "src/services/firebase/groupSyncBridge.ts",
+        "src/services/firebase/outboxWorker.ts"
+      ],
+      "originalWebsiteComparison": "different",
+      "usage": "website-production-bundle"
+    },
+    {
+      "path": "src/services/firebase/groupRepository.ts",
+      "websiteImportLocations": [
+        "src/hooks/useGroupExpenses.ts",
+        "src/services/backupGroupReconciliation.ts"
+      ],
+      "originalWebsiteComparison": "different",
+      "usage": "website-production-bundle"
+    },
+    {
+      "path": "src/services/firebase/groupSyncBridge.ts",
+      "websiteImportLocations": [
+        "src/hooks/useGroupExpenses.ts",
+        "src/services/firebase/accountLifecycle.ts",
+        "web/context/GroupExpenseContext.tsx",
+        "web/services/firebase/browserAccountDeletion.ts"
+      ],
+      "originalWebsiteComparison": "different",
+      "usage": "website-production-bundle"
+    },
+    {
+      "path": "src/services/firebase/identityCorrectionService.ts",
+      "websiteImportLocations": [
+        "src/hooks/useGroupExpenses.ts"
+      ],
+      "originalWebsiteComparison": "android-addition",
+      "usage": "website-production-bundle"
+    },
+    {
+      "path": "src/services/firebase/invitationService.ts",
+      "websiteImportLocations": [
+        "src/hooks/useGroupExpenses.ts",
+        "web/components/debts/GroupDetailView.tsx",
+        "web/components/debts/JoinGroupView.tsx"
+      ],
+      "originalWebsiteComparison": "different",
+      "usage": "website-production-bundle"
+    },
+    {
+      "path": "src/services/firebase/outboxWorker.ts",
+      "websiteImportLocations": [
+        "src/hooks/useGroupExpenses.ts",
+        "src/services/backupGroupReconciliation.ts",
+        "src/services/firebase/accountLifecycle.ts",
+        "src/services/firebase/invitationService.ts",
+        "web/components/common/SyncGlobeBadge.tsx",
+        "web/context/GroupExpenseContext.tsx",
+        "web/services/firebase/browserAccountDeletion.ts"
+      ],
+      "originalWebsiteComparison": "different",
+      "usage": "website-production-bundle"
+    },
+    {
+      "path": "src/services/firebase/removalNoticeService.ts",
+      "websiteImportLocations": [
+        "src/hooks/useGroupExpenses.ts",
+        "src/services/firebase/groupPublication.ts"
+      ],
+      "originalWebsiteComparison": "android-addition",
+      "usage": "website-production-bundle"
+    },
+    {
+      "path": "src/services/firebase/sharedInvitationClaim.ts",
+      "websiteImportLocations": [
+        "src/services/firebase/constantInvitation.ts",
+        "src/services/firebase/emailSlotInviteService.ts",
+        "src/services/firebase/invitationService.ts",
+        "src/services/invitationLinks.ts",
+        "web/components/debts/JoinGroupView.tsx"
+      ],
+      "originalWebsiteComparison": "different",
+      "usage": "website-production-bundle"
+    },
+    {
+      "path": "src/services/firebase/suggestedGroups.ts",
+      "websiteImportLocations": [
+        "src/hooks/useGroupExpenses.ts"
+      ],
+      "originalWebsiteComparison": "android-addition",
+      "usage": "website-production-bundle"
+    },
+    {
+      "path": "src/services/firebase/userRegistration.ts",
+      "websiteImportLocations": [
+        "src/hooks/useGroupExpenses.ts",
+        "src/services/firebase/accountLifecycle.ts",
+        "src/services/firebase/authService.ts",
+        "src/services/firebase/emailSlotInviteService.ts",
+        "src/services/firebase/invitationService.ts",
+        "src/services/firebase/userTracker.ts",
+        "web/components/debts/JoinGroupView.tsx",
+        "web/components/profile/RegistrationForm.tsx",
+        "web/context/GroupExpenseContext.tsx",
+        "web/services/firebase/browserAccountDeletion.ts"
+      ],
+      "originalWebsiteComparison": "android-addition",
+      "usage": "website-production-bundle"
+    },
+    {
+      "path": "src/services/firebase/userTracker.ts",
+      "websiteImportLocations": [
+        "src/services/firebase/authService.ts",
+        "web/context/GroupExpenseContext.tsx",
+        "web/services/firebase/browserGoogleAuth.ts"
+      ],
+      "originalWebsiteComparison": "different",
+      "usage": "website-production-bundle"
+    },
+    {
+      "path": "src/services/googleAuthService.ts",
+      "websiteImportLocations": [
+        "src/services/firebase/accountLifecycle.ts",
+        "src/services/firebase/authService.ts"
+      ],
+      "originalWebsiteComparison": "android-addition",
+      "usage": "website-type-check-or-tree-shaken"
+    },
+    {
+      "path": "src/services/invitationLinks.ts",
+      "websiteImportLocations": [
+        "src/hooks/useGroupExpenses.ts",
+        "src/services/firebase/constantInvitation.ts",
+        "src/services/firebase/invitationService.ts",
+        "web/pages/SplitAppRoot.tsx"
+      ],
+      "originalWebsiteComparison": "different",
+      "usage": "website-production-bundle"
+    },
+    {
+      "path": "src/services/nativeGoogle.ts",
+      "websiteImportLocations": [
+        "src/services/firebase/accountLifecycle.ts",
+        "src/services/firebase/authService.ts"
+      ],
+      "originalWebsiteComparison": "android-addition",
+      "usage": "website-production-bundle"
+    },
+    {
+      "path": "src/types/groupExpense.ts",
+      "websiteImportLocations": [
+        "src/groupExpenseRepository/indexedDbRepository.ts",
+        "src/groupExpenseRepository/repository.ts",
+        "src/hooks/groupExpenseUiRepository.ts",
+        "src/hooks/useGroupExpenses.ts",
+        "src/services/firebase/constantInvitation.ts",
+        "src/services/firebase/emailSlotInviteService.ts",
+        "src/services/firebase/groupRepository.ts",
+        "src/services/firebase/groupSyncBridge.ts",
+        "src/services/firebase/identityCorrectionService.ts",
+        "src/services/firebase/invitationService.ts",
+        "src/services/firebase/removalNoticeService.ts",
+        "src/services/firebase/sharedInvitationClaim.ts",
+        "src/services/firebase/suggestedGroups.ts",
+        "src/types/index.ts",
+        "src/utils/groupBalanceEngine.ts",
+        "src/utils/groupExpenseEngine.ts",
+        "web/components/common/SyncGlobeBadge.tsx",
+        "web/components/debts/AddGroupExpenseModal.tsx",
+        "web/components/debts/GroupDetailView.tsx",
+        "web/components/debts/GroupReportModal.tsx",
+        "web/components/debts/GroupShareModal.tsx",
+        "web/components/debts/JoinGroupView.tsx",
+        "web/pages/SplitAppRoot.tsx",
+        "web/utils/groupReportEngine.ts",
+        "web/components/profile/BrowserAccountDeletionPanel.tsx"
+      ],
+      "originalWebsiteComparison": "different",
+      "usage": "website-production-bundle"
+    },
+    {
+      "path": "src/types/index.ts",
+      "websiteImportLocations": [
+        "src/services/backupGroupReconciliation.ts",
+        "src/services/firebase/accountLifecycle.ts",
+        "src/services/firebase/userRegistration.ts",
+        "src/services/offlineNotificationEngine.ts",
+        "src/utils/csvEngine.ts",
+        "src/utils/fifoCalculator.ts",
+        "src/utils/formatters.ts",
+        "src/utils/groupDebtContact.ts",
+        "src/utils/groupExpenseEngine.ts",
+        "src/utils/groupPassbookSync.ts",
+        "web/components/debts/AddGroupExpenseModal.tsx",
+        "web/components/debts/GroupDetailView.tsx",
+        "web/components/debts/GroupReportModal.tsx",
+        "web/components/debts/GroupShareModal.tsx",
+        "web/context/SplitWebContext.tsx",
+        "web/data/splitCategories.ts",
+        "web/utils/groupReportEngine.ts"
+      ],
+      "originalWebsiteComparison": "different",
+      "usage": "website-type-check-or-tree-shaken"
+    },
+    {
+      "path": "src/utils/csvEngine.ts",
+      "websiteImportLocations": [
+        "src/utils/groupPassbookSync.ts"
+      ],
+      "originalWebsiteComparison": "android-addition",
+      "usage": "website-type-check-or-tree-shaken"
+    },
+    {
+      "path": "src/utils/fifoCalculator.ts",
+      "websiteImportLocations": [
+        "src/utils/formatters.ts"
+      ],
+      "originalWebsiteComparison": "byte-identical",
+      "usage": "website-type-check-or-tree-shaken"
+    },
+    {
+      "path": "src/utils/formatters.ts",
+      "websiteImportLocations": [
+        "src/groupExpenseRepository/indexedDbRepository.ts",
+        "src/hooks/groupExpenseUiRepository.ts",
+        "src/services/firebase/accountLifecycle.ts",
+        "src/services/offlineNotificationEngine.ts",
+        "src/utils/csvEngine.ts",
+        "src/utils/fifoCalculator.ts",
+        "src/utils/groupAccountingProjection.ts",
+        "src/utils/groupExpenseEngine.ts",
+        "src/utils/groupPassbookSync.ts",
+        "web/components/debts/AddGroupExpenseModal.tsx",
+        "web/components/debts/GroupDetailView.tsx",
+        "web/components/debts/GroupReportModal.tsx",
+        "web/components/debts/GroupShareModal.tsx",
+        "web/utils/groupReportEngine.ts",
+        "web/utils/pdfExportHelper.ts"
+      ],
+      "originalWebsiteComparison": "different",
+      "usage": "website-production-bundle"
+    },
+    {
+      "path": "src/utils/groupAccountingProjection.ts",
+      "websiteImportLocations": [
+        "src/utils/groupPassbookSync.ts"
+      ],
+      "originalWebsiteComparison": "android-addition",
+      "usage": "website-type-check-or-tree-shaken"
+    },
+    {
+      "path": "src/utils/groupBalanceEngine.ts",
+      "websiteImportLocations": [
+        "src/groupExpenseRepository/indexedDbRepository.ts",
+        "src/hooks/useGroupExpenses.ts",
+        "src/services/firebase/cloudGroupDeletion.ts",
+        "src/services/firebase/groupPublication.ts",
+        "src/utils/groupExpenseEngine.ts",
+        "src/utils/groupPassbookSync.ts",
+        "web/components/debts/AddGroupExpenseModal.tsx",
+        "web/components/debts/GroupDetailView.tsx"
+      ],
+      "originalWebsiteComparison": "different",
+      "usage": "website-production-bundle"
+    },
+    {
+      "path": "src/utils/groupDebtContact.ts",
+      "websiteImportLocations": [
+        "src/utils/groupPassbookSync.ts"
+      ],
+      "originalWebsiteComparison": "android-addition",
+      "usage": "website-type-check-or-tree-shaken"
+    },
+    {
+      "path": "src/utils/groupExpenseEngine.ts",
+      "websiteImportLocations": [
+        "web/components/debts/AddGroupExpenseModal.tsx",
+        "web/components/debts/GroupDetailView.tsx",
+        "web/components/debts/GroupReportModal.tsx",
+        "web/components/debts/GroupShareModal.tsx",
+        "web/utils/groupReportEngine.ts"
+      ],
+      "originalWebsiteComparison": "different",
+      "usage": "website-production-bundle"
+    },
+    {
+      "path": "src/utils/groupLogo.ts",
+      "websiteImportLocations": [
+        "src/groupExpenseRepository/indexedDbRepository.ts",
+        "src/hooks/groupExpenseUiRepository.ts",
+        "src/services/firebase/groupSyncBridge.ts",
+        "src/services/firebase/outboxWorker.ts"
+      ],
+      "originalWebsiteComparison": "android-addition",
+      "usage": "website-production-bundle"
+    },
+    {
+      "path": "src/utils/groupPassbookSync.ts",
+      "websiteImportLocations": [
+        "src/hooks/useGroupExpenses.ts",
+        "src/services/backupGroupReconciliation.ts",
+        "src/utils/groupAccountingProjection.ts"
+      ],
+      "originalWebsiteComparison": "android-addition",
+      "usage": "website-type-check-or-tree-shaken"
+    },
+    {
+      "path": "src/utils/htmlEscape.ts",
+      "websiteImportLocations": [
+        "web/utils/groupReportEngine.ts"
+      ],
+      "originalWebsiteComparison": "byte-identical",
+      "usage": "website-production-bundle"
+    },
+    {
+      "path": "src/utils/phoneUtils.ts",
+      "websiteImportLocations": [
+        "src/hooks/useGroupExpenses.ts",
+        "src/services/firebase/constantInvitation.ts",
+        "src/services/firebase/emailSlotInviteService.ts",
+        "src/services/firebase/invitationService.ts",
+        "src/services/firebase/userRegistration.ts",
+        "src/services/firebase/userTracker.ts",
+        "src/utils/groupExpenseEngine.ts",
+        "src/utils/groupPassbookSync.ts"
+      ],
+      "originalWebsiteComparison": "android-addition",
+      "usage": "website-production-bundle"
+    },
+    {
+      "path": "src/utils/safeMathParser.ts",
+      "websiteImportLocations": [
+        "web/components/debts/AddGroupExpenseModal.tsx"
+      ],
+      "originalWebsiteComparison": "byte-identical",
+      "usage": "website-production-bundle"
+    },
+    {
+      "path": "src/utils/smsHelper.ts",
+      "websiteImportLocations": [
+        "web/components/debts/GroupShareModal.tsx"
+      ],
+      "originalWebsiteComparison": "byte-identical",
+      "usage": "website-production-bundle"
+    }
+  ],
+  "variants": [
+    {
+      "androidPath": "src/App.tsx",
+      "websitePath": "web/WebApp.tsx",
+      "reason": "Original website shell, public pages, browser history, and lazy Group Expenses route."
+    },
+    {
+      "androidPath": "src/main.tsx",
+      "websitePath": "web/main.tsx",
+      "reason": "Browser document startup and website service worker."
+    },
+    {
+      "androidPath": "src/index.css",
+      "websitePath": "web/index.css",
+      "reason": "Original website design tokens and styles with browser Tailwind sources."
+    },
+    {
+      "androidPath": "src/context/GroupExpenseContext.tsx",
+      "websitePath": "web/context/GroupExpenseContext.tsx",
+      "reason": "Browser profile hydration and shared outbox and recovery without a personal-ledger provider."
+    },
+    {
+      "androidPath": "src/components/debts/GroupDetailView.tsx",
+      "websitePath": "web/components/debts/GroupDetailView.tsx",
+      "reason": "Original web workspace, browser overlays, shared closure, and canonical settlements without personal-account controls."
+    },
+    {
+      "androidPath": "src/components/debts/AddGroupExpenseModal.tsx",
+      "websitePath": "web/components/debts/AddGroupExpenseModal.tsx",
+      "reason": "Browser split form with canonical signed adjustments, browser overlays, and no personal-account selector."
+    },
+    {
+      "androidPath": "src/components/debts/CreateGroupModal.tsx",
+      "websitePath": "web/components/debts/CreateGroupModal.tsx",
+      "reason": "Browser group creation UI without Android navigation or native contact access."
+    },
+    {
+      "androidPath": "src/components/debts/JoinGroupView.tsx",
+      "websitePath": "web/components/debts/JoinGroupView.tsx",
+      "reason": "Browser history and registration UI with current verified-email rules for member slots."
+    },
+    {
+      "androidPath": "src/components/debts/GroupReportModal.tsx",
+      "websitePath": "web/components/debts/GroupReportModal.tsx",
+      "reason": "Website report overlay and browser export."
+    },
+    {
+      "androidPath": "src/components/debts/GroupShareModal.tsx",
+      "websitePath": "web/components/debts/GroupShareModal.tsx",
+      "reason": "Browser overlays, clipboard and share behavior."
+    },
+    {
+      "androidPath": "src/components/common/ToastContainer.tsx",
+      "websitePath": "web/components/common/ToastContainer.tsx",
+      "reason": "Reads browser toast state."
+    },
+    {
+      "androidPath": "src/components/common/SyncGlobeBadge.tsx",
+      "websitePath": "web/components/common/SyncGlobeBadge.tsx",
+      "reason": "Uses browser workspace presentation state."
+    },
+    {
+      "androidPath": "src/components/common/HtmlReportViewerModal.tsx",
+      "websitePath": "web/components/common/HtmlReportViewerModal.tsx",
+      "reason": "Uses browser overlays and print and download actions."
+    },
+    {
+      "androidPath": "src/components/common/MaterialDatePickerDialog.tsx",
+      "websitePath": "web/components/common/MaterialDatePickerDialog.tsx",
+      "reason": "Uses browser overlay history."
+    },
+    {
+      "androidPath": "src/services/fileService.ts",
+      "websitePath": "web/services/fileService.ts",
+      "reason": "Browser Blob downloads and Web Share."
+    },
+    {
+      "androidPath": "src/utils/groupReportEngine.ts",
+      "websitePath": "web/utils/groupReportEngine.ts",
+      "reason": "Uses current report generation with the browser file exporter."
+    },
+    {
+      "androidPath": "src/utils/pdfExportHelper.ts",
+      "websitePath": "web/utils/pdfExportHelper.ts",
+      "reason": "Uses browser print and browser file exporter."
+    }
+  ],
+  "websiteExclusive": [
+    {
+      "path": "web/components/profile/BrowserAccountDeletionPanel.tsx",
+      "originalWebsitePath": null
+    },
+    {
+      "path": "web/components/profile/RegistrationForm.tsx",
+      "originalWebsitePath": null
+    },
+    {
+      "path": "web/components/web/DownloadAppModal.tsx",
+      "originalWebsitePath": "src/components/web/DownloadAppModal.tsx"
+    },
+    {
+      "path": "web/components/web/SiteFooter.tsx",
+      "originalWebsitePath": "src/components/web/SiteFooter.tsx"
+    },
+    {
+      "path": "web/components/web/SiteHeader.tsx",
+      "originalWebsitePath": "src/components/web/SiteHeader.tsx"
+    },
+    {
+      "path": "web/context/SplitWebContext.tsx",
+      "originalWebsitePath": "src/context/SplitWebContext.tsx"
+    },
+    {
+      "path": "web/data/splitCategories.ts",
+      "originalWebsitePath": "src/data/splitCategories.ts"
+    },
+    {
+      "path": "web/pages/HomePage.tsx",
+      "originalWebsitePath": "src/pages/HomePage.tsx"
+    },
+    {
+      "path": "web/pages/PrivacyPage.tsx",
+      "originalWebsitePath": "src/pages/PrivacyPage.tsx"
+    },
+    {
+      "path": "web/pages/PublicSupportPage.tsx",
+      "originalWebsitePath": null
+    },
+    {
+      "path": "web/pages/SplitAppRoot.tsx",
+      "originalWebsitePath": "src/pages/SplitAppRoot.tsx"
+    },
+    {
+      "path": "web/pages/TermsPage.tsx",
+      "originalWebsitePath": "src/pages/TermsPage.tsx"
+    },
+    {
+      "path": "web/services/firebase/browserAccountDeletion.test.ts",
+      "originalWebsitePath": null
+    },
+    {
+      "path": "web/services/firebase/browserAccountDeletion.ts",
+      "originalWebsitePath": null
+    },
+    {
+      "path": "web/services/firebase/browserAccountDeletionLock.ts",
+      "originalWebsitePath": null
+    },
+    {
+      "path": "web/services/firebase/browserGoogleAuth.ts",
+      "originalWebsitePath": null
+    },
+    {
+      "path": "web/utils/startupIsolation.test.ts",
+      "originalWebsitePath": "src/utils/startupIsolation.test.ts"
+    },
+    {
+      "path": "web/utils/webRoutes.test.ts",
+      "originalWebsitePath": "src/utils/webRoutes.test.ts"
+    },
+    {
+      "path": "web/utils/webRoutes.ts",
+      "originalWebsitePath": "src/utils/webRoutes.ts"
+    }
+  ],
+  "androidOnly": [
+    "src/assets/appLogoBase64.ts",
+    "src/components/accounts/AccountModal.tsx",
+    "src/components/accounts/AccountsTab.tsx",
+    "src/components/accounts/CreditCardBillsView.tsx",
+    "src/components/accounts/CreditCardPayModal.tsx",
+    "src/components/accounts/PassbookView.tsx",
+    "src/components/analytics/AnalysisExportModal.tsx",
+    "src/components/analytics/AnalyticsTab.tsx",
+    "src/components/analytics/CategoryDrilldown.tsx",
+    "src/components/analytics/NetWorthModal.tsx",
+    "src/components/budget/MonthlyBudgetModal.tsx",
+    "src/components/calendar/SpendIncomeCalendarModal.tsx",
+    "src/components/categories/CategoriesModal.tsx",
+    "src/components/common/AccountAvatar.tsx",
+    "src/components/common/AccountSelectFullScreenModal.tsx",
+    "src/components/common/DuplicateEntriesModal.tsx",
+    "src/components/common/IconRenderer.tsx",
+    "src/components/common/ImageCropPreviewModal.tsx",
+    "src/components/common/LiveAppTourOverlay.tsx",
+    "src/components/common/MaterialTimePickerDialog.tsx",
+    "src/components/common/OnboardingWelcomeModal.tsx",
+    "src/components/dashboard/DashboardTab.tsx",
+    "src/components/dashboard/NetLiquidWealthCard.tsx",
+    "src/components/dashboard/SummaryHighlightCard.tsx",
+    "src/components/debts/CanonicalGroupSettlementModal.tsx",
+    "src/components/debts/ClaimExpenseModal.tsx",
+    "src/components/debts/CustomTransactionShareModal.tsx",
+    "src/components/debts/DebtsModal.tsx",
+    "src/components/debts/DeleteGroupModal.tsx",
+    "src/components/debts/EditGroupModal.tsx",
+    "src/components/debts/GroupSplitView.tsx",
+    "src/components/debts/IndividualDebtsView.tsx",
+    "src/components/debts/SettlementAccountField.tsx",
+    "src/components/debts/SettlementBankLinkModal.tsx",
+    "src/components/investments/AmfiFundConfirmModal.tsx",
+    "src/components/investments/BookedProfitLedgerModal.tsx",
+    "src/components/investments/DayChangeInfoModal.tsx",
+    "src/components/investments/FundVerificationBadges.tsx",
+    "src/components/investments/HoldingDetailView.tsx",
+    "src/components/investments/HoldingModal.tsx",
+    "src/components/investments/InvestmentActionModal.tsx",
+    "src/components/investments/InvestmentCSVModal.tsx",
+    "src/components/investments/InvestmentsTab.tsx",
+    "src/components/investments/PfBondSubscriptionModal.tsx",
+    "src/components/investments/ProfitLossGrowthBarChart.tsx",
+    "src/components/investments/SipManagerModal.tsx",
+    "src/components/investments/TradeExecutionModal.tsx",
+    "src/components/investments/specialized/BondDetailSection.tsx",
+    "src/components/investments/specialized/BondHoldingItemCard.tsx",
+    "src/components/investments/specialized/BondsPfCombinedSummaryCard.tsx",
+    "src/components/investments/specialized/BondsSummaryCard.tsx",
+    "src/components/investments/specialized/PfDetailSection.tsx",
+    "src/components/investments/specialized/PfHoldingItemCard.tsx",
+    "src/components/investments/specialized/PfSummaryCard.tsx",
+    "src/components/investments/specialized/SgbDetailSection.tsx",
+    "src/components/investments/specialized/SgbHoldingItemCard.tsx",
+    "src/components/investments/specialized/SgbSummaryCard.tsx",
+    "src/components/layout/BottomNav.tsx",
+    "src/components/layout/ExtendedToolsModal.tsx",
+    "src/components/layout/Header.tsx",
+    "src/components/loans/LoansModal.tsx",
+    "src/components/notifications/NotificationManagerModal.tsx",
+    "src/components/profile/DeleteAccountModal.tsx",
+    "src/components/profile/ProfileAuthCard.tsx",
+    "src/components/profile/ProfileHubModal.tsx",
+    "src/components/profile/ProfileModal.tsx",
+    "src/components/recurring/RecurringModal.tsx",
+    "src/components/search/SearchModal.tsx",
+    "src/components/security/AppLockScreen.tsx",
+    "src/components/settings/BinModal.tsx",
+    "src/components/settings/BinView.tsx",
+    "src/components/settings/BulkActionsModal.tsx",
+    "src/components/settings/CustomizeAppModal.tsx",
+    "src/components/settings/EncryptedBackupModal.tsx",
+    "src/components/settings/GraphicalAppTour.tsx",
+    "src/components/settings/HelpFacilitiesGuide.tsx",
+    "src/components/settings/SettingsModal.tsx",
+    "src/components/transactions/AllTransactionsModal.tsx",
+    "src/components/transactions/TransactionModal.tsx",
+    "src/config/liveTourSteps.ts",
+    "src/constants/appFeatures.ts",
+    "src/context/AppContext.tsx",
+    "src/data/offlineStockDirectory.ts",
+    "src/data/seedData.ts",
+    "src/groupExpenseRepository/groupDeletion.test.ts",
+    "src/groupExpenseRepository/groupDeletionEngine.test.ts",
+    "src/groupExpenseRepository/indexedDbRepository.test.ts",
+    "src/groupExpenseRepository/migrationEngine.test.ts",
+    "src/groupExpenseRepository/migrationEngine.ts",
+    "src/groupExpenseRepository/pendingMemberExpense.test.ts",
+    "src/groupExpenseRepository/postImplRegression.test.ts",
+    "src/groupExpenseRepository/repositoryNotifications.test.ts",
+    "src/hooks/groupExpenseUiRepository.test.ts",
+    "src/hooks/useDebtGroupInputs.ts",
+    "src/hooks/useGlobalShortcuts.ts",
+    "src/hooks/useKeyboard.ts",
+    "src/hooks/usePWAInstall.ts",
+    "src/navigation/NavigationContext.tsx",
+    "src/navigation/navigationManager.test.ts",
+    "src/navigation/navigationManager.ts",
+    "src/services/autoBackupEngine.test.ts",
+    "src/services/autoBackupEngine.ts",
+    "src/services/backupGroupReconciliation.test.ts",
+    "src/services/biometricAuthService.test.ts",
+    "src/services/biometricAuthService.ts",
+    "src/services/budgetEngine.ts",
+    "src/services/bulletproofStorageEngine.ts",
+    "src/services/capacitorLifecycle.ts",
+    "src/services/fileService.test.ts",
+    "src/services/firebase/accountIsolation.test.ts",
+    "src/services/firebase/accountLifecycle.integration.ts",
+    "src/services/firebase/accountLifecycle.test.ts",
+    "src/services/firebase/cloudGroupDeletion.test.ts",
+    "src/services/firebase/expensePublication.test.ts",
+    "src/services/firebase/expenseWire.test.ts",
+    "src/services/firebase/firebaseEnvironment.test.ts",
+    "src/services/firebase/firestoreEmulator.integration.ts",
+    "src/services/firebase/firestoreRulesVariant.test.ts",
+    "src/services/firebase/firestoreRulesVariant.ts",
+    "src/services/firebase/groupPublication.test.ts",
+    "src/services/firebase/groupRestore.test.ts",
+    "src/services/firebase/groupSyncBridge.test.ts",
+    "src/services/firebase/historicalExpenseIngestion.test.ts",
+    "src/services/firebase/invitationNavigation.test.ts",
+    "src/services/firebase/memberDiscovery.test.ts",
+    "src/services/firebase/memberDiscovery.ts",
+    "src/services/firebase/outboxWorker.test.ts",
+    "src/services/firebase/sharedInvitationClaim.test.ts",
+    "src/services/firebase/splitExpenseFinalVerification.test.ts",
+    "src/services/firebase/suggestedGroups.test.ts",
+    "src/services/firebase/userRegistration.test.ts",
+    "src/services/googleDriveService.ts",
+    "src/services/hapticsService.ts",
+    "src/services/historicalPriceDb.ts",
+    "src/services/imageCompression.ts",
+    "src/services/invitationLinks.test.ts",
+    "src/services/keyboardManager.test.ts",
+    "src/services/keyboardManager.ts",
+    "src/services/marketPriceFetcher.ts",
+    "src/services/networkClient.ts",
+    "src/services/offlineNotificationEngine.ts",
+    "src/services/schemaMigration.ts",
+    "src/utils/amfiSipEngine.ts",
+    "src/utils/amfiValidation.ts",
+    "src/utils/analysisExportEngine.ts",
+    "src/utils/assetReportEngine.ts",
+    "src/utils/auditRegressions.test.ts",
+    "src/utils/bondsSgbPfEngine.ts",
+    "src/utils/contactManager.test.ts",
+    "src/utils/contactManager.ts",
+    "src/utils/cryptoBackup.ts",
+    "src/utils/debtsReportEngine.ts",
+    "src/utils/groupAccountingProjection.test.ts",
+    "src/utils/groupBalanceEngine.test.ts",
+    "src/utils/groupDebtLedger.test.ts",
+    "src/utils/groupDebtSummary.test.ts",
+    "src/utils/groupDebtSummary.ts",
+    "src/utils/groupDeletionLedger.test.ts",
+    "src/utils/groupIntegrationRegressions.test.ts",
+    "src/utils/groupPassbookSync.test.ts",
+    "src/utils/investmentCsvEngine.ts",
+    "src/utils/investmentDayChange.ts",
+    "src/utils/loanAmortizationEngine.ts",
+    "src/utils/netWorthExportEngine.ts",
+    "src/utils/phoneUtils.test.ts",
+    "src/utils/pinHash.ts",
+    "src/utils/statementReportEngine.ts",
+    "src/utils/statutoryCharges.ts",
+    "src/utils/storageEngine.ts",
+    "src/utils/toolPreloader.ts",
+    "src/utils/xirr.ts",
+    "src/views/AccountsLedgerView.tsx",
+    "src/views/AnalyticsView.tsx",
+    "src/views/DebtsLedgerView.tsx",
+    "src/views/HomeView.tsx",
+    "src/views/InvestmentsPortfolioView.tsx",
+    "src/views/SplitExpensesView.tsx"
+  ],
+  "sharedPublicAssets": [
+    "public/icon.svg",
+    "public/pwa-192x192.png",
+    "public/pwa-512x512.png"
+  ],
+  "entryDocument": {
+    "androidPath": "index.html",
+    "websitePath": "web/index.html",
+    "reason": "Separate website script, metadata and theme bootstrap."
+  },
+  "websiteBuild": {
+    "capacitorPackages": [
+      "core"
+    ],
+    "treeShakenOptionalNativeSourcePaths": [
+      "src/services/fileService.ts",
+      "src/services/offlineNotificationEngine.ts"
+    ],
+    "publicAssets": [
+      "public/icon.svg",
+      "public/pwa-192x192.png",
+      "public/pwa-512x512.png",
+      "web/public/assets/brand-logo.png",
+      "hosting-invitations/public/.well-known/assetlinks.json"
+    ],
+    "excludedAndroidPublicAssets": [
+      "public/beep.wav",
+      "public/fonts/DancingScript-OFL.txt",
+      "public/fonts/DancingScript.ttf",
+      "public/assets/aistudio/app_logo.png",
+      "public/assets/ic_launcher.png",
+      "public/pwa-maskable-512x512.png"
+    ]
+  },
+  "parityVerification": {
+    "unchangedProtectedFiles": 438,
+    "manifestSha256": "3a380da838b04ab365a4c41fd7c2b61a597a30ea83df7e89ebac4e60bd0b0b0a",
+    "testOnlyChanges": [
+      "src/groupExpenseRepository/groupDeletion.test.ts",
+      "src/services/firebase/splitExpenseFinalVerification.test.ts"
+    ]
+  },
+  "legalIntegration": {
+    "originalSharedSourcesRetained": 52,
+    "additionalSharedSources": [
+      "src/components/profile/RegistrationLegalAcceptance.tsx"
+    ],
+    "sharedSourcesUpdated": [
+      "src/services/firebase/authService.ts",
+      "src/services/firebase/userRegistration.ts",
+      "src/services/firebase/userTracker.ts"
+    ]
+  }
+}

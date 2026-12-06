@@ -1,0 +1,149 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace = "com.finsync.app"
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "com.finsync.app"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode 10
+        versionName "1.0.9"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    signingConfigs {
+        debug {
+            def ksFile = file('debug.keystore')
+            if (!ksFile.exists()) {
+                ksFile = rootProject.file('debug.keystore')
+            }
+            if (ksFile.exists()) {
+                storeFile ksFile
+                storePassword 'android'
+                keyAlias 'androiddebugkey'
+                keyPassword 'android'
+            }
+        }
+    }
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.debug
+            matchingFallbacks = ['release']
+            minifyEnabled false
+            shrinkResources false
+        }
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_21
+        targetCompatibility JavaVersion.VERSION_21
+    }
+    lint {
+        abortOnError = false
+    }
+    packaging {
+        resources {
+            excludes += [
+                'META-INF/DEPENDENCIES',
+                'META-INF/LICENSE',
+                'META-INF/LICENSE.txt',
+                'META-INF/license.txt',
+                'META-INF/NOTICE',
+                'META-INF/NOTICE.txt',
+                'META-INF/notice.txt',
+                'META-INF/ASL2.0',
+                'META-INF/*.kotlin_module'
+            ]
+        }
+    }
+}
+
+configurations.all {
+    exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk7'
+    exclude group: 'org.jetbrains.kotlin', module: 'kotlin-stdlib-jdk8'
+}
+
+repositories {
+    flatDir{
+        def cordovaLibs = new File(rootDir, 'capacitor-cordova-android-plugins/src/main/libs')
+        if (cordovaLibs.exists()) {
+            dirs cordovaLibs.absolutePath, 'libs'
+        } else {
+            dirs 'libs'
+        }
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.activity:activity:$androidxActivityVersion"
+    implementation "androidx.core:core:$androidxCoreVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation "androidx.webkit:webkit:$androidxWebkitVersion"
+    implementation project(':capacitor-android')
+    implementation "androidx.biometric:biometric:1.1.0"
+    implementation "androidx.credentials:credentials:1.6.0"
+    implementation "androidx.credentials:credentials-play-services-auth:1.6.0"
+    implementation "com.google.android.libraries.identity.googleid:googleid:1.1.1"
+    implementation "com.google.android.gms:play-services-auth:22.0.0"
+    testImplementation "junit:junit:$junitVersion"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+    if (findProject(':capacitor-cordova-android-plugins') != null) {
+        implementation project(':capacitor-cordova-android-plugins')
+    }
+}
+
+apply from: 'capacitor.build.gradle'
+
+try {
+    def servicesJSON = file('google-services.json')
+    if (servicesJSON.exists() && servicesJSON.text &&
+            servicesJSON.text.contains('finsync-d4d73') &&
+            servicesJSON.text.contains('com.finsync.app')) {
+        apply plugin: 'com.google.gms.google-services'
+    } else if (servicesJSON.exists()) {
+        throw new GradleException("Invalid google-services.json: must belong to Firebase project finsync-d4d73 and package com.finsync.app.")
+    }
+} catch(GradleException ge) {
+    throw ge
+} catch(Exception e) {
+    logger.info("google-services.json not found, google-services plugin not applied.")
+}
+
+android.applicationVariants.all { variant ->
+    variant.outputs.all { output ->
+        println ">>> VARIANT OUTPUT FILE: " + output.outputFile
+    }
+}
+
+// Asset verification safeguards: verify existing prepared assets without triggering automatic web/Vite builds or asset copying.
+// Asset preparation is explicit: run `npm run build:android:production` (or `npm run build:android:local`) before building Android packages.
+def webRoot = projectDir.parentFile.parentFile
+def nodeExecutable = providers.gradleProperty('finsyncNode').getOrElse('node')
+def verifyDebugAssets = tasks.register('verifyDebugAssets', Exec) {
+    workingDir webRoot
+    commandLine nodeExecutable, 'scripts/android-assets.mjs', 'verify-debug'
+}
+def verifyReleaseAssets = tasks.register('verifyReleaseAssets', Exec) {
+    workingDir webRoot
+    commandLine nodeExecutable, 'scripts/android-assets.mjs', 'verify'
+}
+
+tasks.matching { it.name in ['preDebugBuild', 'mergeDebugAssets'] }.configureEach {
+    dependsOn verifyDebugAssets
+}
+tasks.matching { it.name in ['preReleaseBuild', 'mergeReleaseAssets'] }.configureEach {
+    dependsOn verifyReleaseAssets
+}

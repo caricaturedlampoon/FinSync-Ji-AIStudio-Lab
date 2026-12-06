@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FinSync Ji</string>
+    <string name="title_activity_main">FinSync Ji</string>
+    <string name="package_name">com.finsync.app</string>
+    <string name="custom_url_scheme">com.finsync.app</string>
+    <string name="splash_credit_line_one">Made with ❤️</string>
+    <string name="splash_credit_line_two">by Abhii</string>
+</resources>
