@@ -1,5 +1,10 @@
 # FinSync Ji build and asset workflow
 
+This document describes authoritative product build and release procedures as
+reference material. Production Hosting and Firestore deployment commands below
+are authoritative-repository-only procedures and are prohibited within the
+independent AI Studio Lab. Retaining them here does not authorize execution.
+
 The permanent development policy is in [AGENTS.md](AGENTS.md); machine prerequisites and clean-computer restoration are in [REQUIREMENTS.md](REQUIREMENTS.md); current source, asset, APK, website, and rules states are in [DEVELOPMENT_HANDOFF.md](DEVELOPMENT_HANDOFF.md). Use the checked-in scripts and Gradle files for exact behavior.
 
 ## One repository, two build targets
@@ -30,11 +35,15 @@ For each optimized release, keep the exact `android/app/build/outputs/mapping/re
 
 From the repository root, run npm run build:web when website-only or relevant shared source changes require a new website bundle. This produces dist-group-web/. A build does not update the live site.
 
-Hosting deployment requires explicit current-task authorization. The verified target command is:
+Authoritative-repository-only procedure, prohibited within the AI Studio Lab.
+Hosting deployment requires explicit current-task authorization in the product
+repository. The verified target command is:
 
     .\node_modules\.bin\firebase.cmd deploy --only hosting:group-web --config firebase.web.json --project finsync-d4d73 --non-interactive
 
-Production rules deployment is separate and also requires explicit current-task authorization:
+Authoritative-repository-only procedure, prohibited within the AI Studio Lab.
+Production rules deployment is separate and also requires explicit current-task
+authorization in the product repository:
 
     .\node_modules\.bin\firebase.cmd deploy --only firestore:rules --config firebase.json --project finsync-d4d73 --non-interactive
 

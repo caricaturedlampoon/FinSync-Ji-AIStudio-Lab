@@ -1,31 +1,47 @@
-# Permanent development instructions
+# Permanent product requirements and agent boundaries
 
-These instructions apply to Codex, Gemini in Android Studio, and other development agents. The current branch, checkpoint, defects, verification, and next task live in [DEVELOPMENT_HANDOFF.md](DEVELOPMENT_HANDOFF.md). The implementation map and approved technical policies live in [ARCHITECTURE.md](ARCHITECTURE.md).
+These instructions apply to Codex, Gemini in Android Studio, Google AI Studio and other development agents. The current branch, checkpoint, defects, verification, and next task live in [DEVELOPMENT_HANDOFF.md](DEVELOPMENT_HANDOFF.md). The implementation map and approved technical policies live in [ARCHITECTURE.md](ARCHITECTURE.md).
+
+## Repository roles and instruction ownership
+
+- This checkout is the independent private AI Studio Lab at `https://github.com/caricaturedlampoon/FinSync-Ji-AIStudio-Lab.git`, initially pinned at `80f6f56eda285d5df5081c64f3a2397e776570a0`. It is an experimental copy, not the authoritative product repository.
+- The authoritative product repository remains the private `https://github.com/caricaturedlampoon/FinSync-Ji-Unified.git`. Its checkpoint is recorded as provenance in the handoff and task specification. Never edit it, sync it, or treat this lab as a replacement checkout.
+- Official product development begins from the authoritative FinSync-Ji-Unified repository. Independent experimental development begins from this AI Studio Lab checkout and its own current Git baseline.
+- Development Baseline Zero is product provenance for the authoritative repository; it is not this lab's current Git baseline. Do not replace the lab baseline with the product baseline.
+- Permanent product requirements and approved financial policies live here and in `ARCHITECTURE.md`; Codex operating procedure is recorded here; AI Studio-specific entry instructions live in `AI_STUDIO_INSTRUCTIONS.md`; current lab status lives in `DEVELOPMENT_HANDOFF.md`; audit evidence lives under `docs/audits/`.
+- AI Studio must follow `AI_STUDIO_INSTRUCTIONS.md` as its primary entry point. A task specification or historical report is requirements/evidence, not authorization for a new operation.
 
 ## Repository and coordination
 
-- The authoritative repository is the new private `https://github.com/caricaturedlampoon/FinSync-Ji-Unified.git`. This source was imported from candidate commit `625c2e25298806c91c8ed2ddca2e454f914bfb55` in the archived `FinSync-Ji-Unified-Archive` repository. Never edit the archive, older FinSync projects, AI Studio exports, or other legacy directories.
+- The authoritative product source was imported historically from candidate commit `625c2e25298806c91c8ed2ddca2e454f914bfb55` in the archived `FinSync-Ji-Unified-Archive` repository. The archive, older FinSync projects, AI Studio exports and other legacy directories are outside this lab and must not be edited.
 - Before each task, verify the actual working directory, repository root and remote, branch, HEAD, and staged, unstaged, and untracked changes. Read this file and the current handoff, then only relevant architecture sections and historical reports. Confirm the task and authorization scope.
 - Preserve work from previous agents. Do not reset, discard, overwrite, or revert unrelated changes. Do not hardcode a changing branch or checkpoint here; update the handoff with actual state.
 - Never use destructive Git commands without explicit authorization. Make scoped commits only when authorized, preserve stable refs, and never use an unrestricted force-push. The sole controlled history-replacement exception is an explicitly authorized `--force-with-lease` constrained to the verified expected remote SHA; verify the remote and target branch before synchronization. Do not merge unfinished work into main without explicit authorization.
 
-## Unified workspace and Android Studio agent workflow
+## Workspace and Codex/Android Studio workflow
 
-- Android Studio may open `android/` for native development, but the complete unified repository is the authoritative development scope for every agent.
+- Android Studio may open `android/` for native development, but this lab remains a complete experimental repository; Android Studio must not connect it automatically to the authoritative unified repository.
 - Before work, locate and verify the actual repository root, read `AGENTS.md` and `DEVELOPMENT_HANDOFF.md`, and confirm the authorized task.
-- Root-level `AGENTS.md` applies across the unified project, subject to more specific applicable instructions.
+- Root-level `AGENTS.md` applies across this lab, subject to more specific applicable instructions.
 - Run Git, npm, TypeScript, web, and Firebase commands from the repository root; run Android-specific Gradle commands from `android/` as appropriate.
 - Verify actual scoped read/write permissions before changing files. Explicit directory instructions do not themselves grant sandbox permissions; request narrowly scoped access when required.
-- Temporary archives, historical snapshots, legacy checkouts, and generated copies never substitute for the authoritative checkout.
+- Temporary archives, historical snapshots, legacy checkouts, and generated copies never substitute for this lab checkout or the separately authoritative product checkout.
 - Preserve previously authorized pending work, distinguish environment failures from application defects, and reuse valid successful verification instead of repeating it unnecessarily.
-- Production operations remain subject to explicit owner authorization.
+- Production operations remain subject to separate, current owner authorization. AI Studio has no production authorization through this lab.
+
+## AI Studio isolation
+
+- Do not provision Firebase resources, access production data, deploy Firestore Rules or Hosting, publish applications, install builds, create APK/AAB artifacts, or connect changes automatically to FinSync-Ji-Unified.
+- Tracked Firebase client configuration is public application configuration only; it is not a private credential and does not authorize production access. Keep service-account keys, tokens, signing material, personal data, local databases and private environment files out of Git.
+- Deployment-capable config and commands retained for product documentation are inert artifacts in this lab. No automatic deployment workflow is authorized. Reuse valid evidence and do not repeat completed workloads, builds, emulators or broad scans without a separately authorized focused task.
+- The successful 19/19 lifecycle regression did not establish member protection capture. Phase 001B.3 remains BLOCKED at the authenticated manifest-create null evaluation described in the handoff and AI Studio instructions; do not present capture as accepted.
 
 ## Permanent development baseline and future development
 
 - Version 1.0.9 is the accepted feature-frozen starting point. Preserve its financial records, migrations, local-first boundaries, native integrations, approved artwork, website routes and documented limitations.
-- The fully restored, corrected, documented, and physically verified project snapshot is the authoritative permanent development baseline, called Development Baseline Zero. Future development begins from verified `main`; obtain the actual baseline SHA with `git rev-parse main` rather than relying on a copied or embedded value.
+- The fully restored, corrected, documented, and physically verified product snapshot is the authoritative permanent development provenance, called Development Baseline Zero. It describes the product repository and is not the AI Studio Lab's current Git baseline.
 - Original commit `276690efb8a4e7278e295ec19fa9b0d90a32cfa3` and tag `v1.0.9-baseline` remain unchanged historical rollback evidence only. Do not delete, move, or use them as the starting point for new development when verified `main` is available.
-- Future work must begin from the latest verified `main` in the new private authoritative repository, never from the archived repository, an old checkout, a pasted conversation, or an untracked/manual copy. Every stable release must record a new reproducible baseline and retain its rollback evidence separately.
+- Official product work must begin from the latest verified `main` in the authoritative repository, never from the archive, lab, an old checkout, a pasted conversation, or an untracked/manual copy. Experimental work may begin from the AI Studio Lab's own reviewed baseline. Neither workflow may automatically synchronize, merge or modify the other repository.
 - Bug fixes must preserve historical financial records and migration compatibility. Emergency rollback is a separate, explicitly authorized operation; it must not rewrite history or silently discard remote-only work.
 - The owner-approved clean-start Group Expenses upgrade is an explicit exception to legacy cloud migration, backfill, and mixed-version compatibility requirements: no legacy cloud migration layer is required for that scope. This does not relax personal-ledger historical compatibility, local backup/restore safety, or unrelated personal-finance records.
 - The documentation hierarchy is README.md for orientation and public links, AGENTS.md for permanent operating policy, ARCHITECTURE.md for application design, REQUIREMENTS.md for environment requirements, BUILD.md for build procedures, DEVELOPMENT_HANDOFF.md for the current checkpoint, docs/tasks/ for detailed task specifications, docs/audits/ for findings and verification evidence, and docs/development-history/ for historical evidence. Use references instead of duplicating content across these documents. During fresh-machine setup or environment restoration, read REQUIREMENTS.md before installing or configuring tools. Do not reconstruct unavailable historical roadmaps or legacy repositories.
@@ -54,11 +70,11 @@ These instructions apply to Codex, Gemini in Android Studio, and other developme
 
 - Website build: npm run build:web. Output: dist-group-web/. Hosting config: firebase.web.json, target group-web, site https://finsyncji.web.app. Preserve public legal/help pages, invitation routing, and browser Group Expenses workspace.
 - Android and website build independently. Shared source edits may require both targets to rebuild, but never assume a source edit updates the live website. Do not build or deploy an unaffected target.
-- Production Hosting deployment, only with explicit current-task authorization: .\node_modules\.bin\firebase.cmd deploy --only hosting:group-web --config firebase.web.json --project finsync-d4d73 --non-interactive
+- Authoritative-repository-only procedure; prohibited within this AI Studio Lab: `.\node_modules\.bin\firebase.cmd deploy --only hosting:group-web --config firebase.web.json --project finsync-d4d73 --non-interactive`
 
 ## Firebase and resource policy
 
-- Retain approved Spark-plan project finsync-d4d73 and Firestore database (default). Production rules source: firestore.rules. Production rules deployment, only with explicit current-task authorization: .\node_modules\.bin\firebase.cmd deploy --only firestore:rules --config firebase.json --project finsync-d4d73 --non-interactive
+- Retain approved Spark-plan project finsync-d4d73 and Firestore database (default). Production rules source: firestore.rules. Authoritative-repository-only procedure; prohibited within this AI Studio Lab: `.\node_modules\.bin\firebase.cmd deploy --only firestore:rules --config firebase.json --project finsync-d4d73 --non-interactive`
 - Automated Firebase tests must use an explicit isolated demo-* project and loopback emulators: Auth 127.0.0.1:9099, Firestore 127.0.0.1:8085. Start only required emulators with the existing local Firebase CLI. Never rely on the production default in .firebaserc. Use FINSYNC_EMULATOR_CLOUD_DELETION_ENABLED=true only for tests requiring the approved enabled lifecycle configuration.
 - The system PATH may select Java 20, which the installed emulator does not support. Use C:\Program Files\Android\Android Studio\jbr by setting JAVA_HOME and prepending its bin to PATH for that command process only; verify java -version. Do not rediscover or globally change this established solution, and do not install another JDK without authorization.
 - Keep Spark use lean: revision-based incremental reconciliation, unchanged-revision financial query skipping, bounded independent membership catch-up, receipt/checkpoint reuse, listener reuse, coalesced requests, and idempotent outbox processing. Avoid periodic polling, permanent listeners without need, unconditional full-roster or financial-history downloads, redundant sync writes, and republishing remote changes. Prefer zero new recurring reads and zero sync-only writes. Justify correctness-related extra operations; distinguish code-path estimates, emulator counts, and measured production use.

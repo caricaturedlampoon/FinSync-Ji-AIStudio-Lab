@@ -1,6 +1,8 @@
-# FinSync Ji
+# FinSync Ji — AI Studio Lab
 
-FinSync Ji is an offline-first Indian personal-finance and investment tracker with a separate browser Group Expenses workspace. Version 1.0.9 is the accepted frozen baseline for future development.
+This is an independent experimental repository for Google AI Studio to understand and investigate FinSync Ji without relying on prior Codex conversations. It contains an offline-first Indian personal-finance and investment tracker with a separate browser Group Expenses workspace. It is not the authoritative FinSync-Ji-Unified repository.
+
+Start with [AI_STUDIO_INSTRUCTIONS.md](AI_STUDIO_INSTRUCTIONS.md), then use [DEVELOPMENT_HANDOFF.md](DEVELOPMENT_HANDOFF.md) for the current lab checkpoint. Version 1.0.9 remains the accepted product baseline; this lab's imported experimental baseline is recorded in the handoff.
 
 ## Product boundaries
 
@@ -11,9 +13,10 @@ FinSync Ji is an offline-first Indian personal-finance and investment tracker wi
 
 ## Repository identity
 
-- Authoritative repository: [FinSync-Ji-Unified](https://github.com/caricaturedlampoon/FinSync-Ji-Unified), private, with `main` as the forward-development branch.
+- Independent lab repository: [FinSync-Ji-AIStudio-Lab](https://github.com/caricaturedlampoon/FinSync-Ji-AIStudio-Lab), private, with `main` as the experimental branch.
+- Official product development begins from the authoritative [FinSync-Ji-Unified](https://github.com/caricaturedlampoon/FinSync-Ji-Unified) repository. Experimental development begins from this independent AI Studio Lab repository, which is maintained separately and does not automatically synchronize, merge or modify the product repository.
 - Historical provenance: [FinSync-Ji-Unified-Archive](https://github.com/caricaturedlampoon/FinSync-Ji-Unified-Archive), candidate commit `625c2e25298806c91c8ed2ddca2e454f914bfb55`.
-- Version 1.0.9 is frozen; future work starts from verified `main` in the authoritative repository.
+- Version 1.0.9 is frozen. Development Baseline Zero is product-repository provenance, not this lab's current Git baseline. Official product work starts from verified `main` in FinSync-Ji-Unified; experimental work starts from the reviewed AI Studio Lab baseline.
 
 ## Repository documentation
 
@@ -22,6 +25,8 @@ FinSync Ji is an offline-first Indian personal-finance and investment tracker wi
 - [BUILD.md](BUILD.md) — fresh-machine setup and separate Android/website build workflows.
 - [REQUIREMENTS.md](REQUIREMENTS.md) — authoritative system prerequisites, verified versions, environment configuration and clean-computer restoration checklist.
 - [DEVELOPMENT_HANDOFF.md](DEVELOPMENT_HANDOFF.md) — current baseline, evidence, limitations and next authorized task.
+- [AI_STUDIO_INSTRUCTIONS.md](AI_STUDIO_INSTRUCTIONS.md) — Google AI Studio primary entry point and isolation rules.
+- [docs/audits/AI_STUDIO_READINESS_AUDIT.md](docs/audits/AI_STUDIO_READINESS_AUDIT.md) — static readiness findings and reading map.
 - [docs/FUTURE_FEATURES.md](docs/FUTURE_FEATURES.md) — preserved discussion roadmap; it is not implementation approval.
 - [docs/development-history/](docs/development-history/) — retained historical evidence, including the final website deployment manifest.
 
@@ -54,7 +59,7 @@ The website build is independent:
 npm run build:web
 ```
 
-It writes `dist-group-web/`; it does not deploy. Hosting and Firestore releases are separate, explicitly authorized operations described in [BUILD.md](BUILD.md) and [AGENTS.md](AGENTS.md).
+It writes `dist-group-web/`; it does not deploy. Hosting and Firestore releases are separate, explicitly authorized operations described in [BUILD.md](BUILD.md) and [AGENTS.md](AGENTS.md). Those production deployment procedures apply only to the authoritative product repository and are prohibited within this lab.
 
 ## Public services
 

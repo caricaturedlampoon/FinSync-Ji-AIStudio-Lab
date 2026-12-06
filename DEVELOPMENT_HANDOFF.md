@@ -1,74 +1,107 @@
-# FinSync Ji — Development Handoff
+# FinSync Ji AI Studio Lab — Development Handoff
 
-## Authoritative checkpoint
+## Independent experimental checkpoint
+
+- Repository: https://github.com/caricaturedlampoon/FinSync-Ji-AIStudio-Lab.git
+- Checkout: independent lab containing the imported shared Android/Web source,
+  Firebase Rules/configuration, tests and retained audit evidence.
+- Branch: `main`.
+- HEAD and `origin/main`: `80f6f56eda285d5df5081c64f3a2397e776570a0`.
+- Worktree: clean at the start of this documentation-only audit; no staged,
+  unstaged or untracked changes were present.
+- This repository is not the authoritative product repository and must not be
+  synchronized with it. No commit, push, build, emulator, deployment, Firebase
+  access, APK/AAB generation or runtime-source change occurred in this task.
+
+## Original authoritative repository checkpoint
 
 - Repository: https://github.com/caricaturedlampoon/FinSync-Ji-Unified.git
-- Checkout: unified repository containing src/, web/, docs/, scripts/ and android/.
-- Branch: main.
-- HEAD, origin/main and Development Baseline Zero tag v1.0.9-restored-baseline: 62a0112cde8a867dad4f2d7318f150457b7ff125.
-- Worktree remains uncommitted; staged paths: none. Earlier authorized Phase 001B.1 and 001B.2 work is preserved.
-- No reset, branch switch, commit, push, merge, deployment, build, APK/AAB generation or production access occurred.
+- The current task specification records its relevant Development Baseline Zero
+  checkpoint as `62a0112cde8a867dad4f2d7318f150457b7ff125` on `main`.
+- That repository, its branches, tags, worktree, production resources and
+  pending work are outside this lab and remain untouched.
+- The original experimental import baseline for this lab is the HEAD above;
+  do not replace it with the authoritative checkpoint.
 
-## Current task
+## Current task and status
 
-- Active task: docs/tasks/TASK_001B.md.
-- Scope: Phase 001B.3 Member Protection Record.
-- Status: PARTIAL; authenticated capture regression BLOCKED at manifest create Rules evaluation; owner acceptance pending.
-- Phase 001B.2 is owner-accepted at implementation and isolated authenticated emulator level.
-- Phase 001B.4 and later automatic final synchronization, acknowledgement, Virtual Last Member and cleanup orchestration remain on hold.
-- Clean-start premise remains authoritative: no legacy migration, backfill, mixed-version support or compatibility layer.
+- Active task: AI Studio readiness audit and documentation.
+- Scope classification: documentation-only; no Android, Web, Firebase Rules,
+  schema, test, dependency or deployment change is authorized.
+- Status: COMPLETE for the documentation task; readiness documentation reviewed
+  and accepted after these final corrections.
+- Phase 001B.1 implementation is accepted; physical Android/Web acceptance is
+  deferred to Phase 001B.6.
+- Phase 001B.2 implementation and isolated authenticated emulator verification
+  remain owner-accepted at 22/22 scenarios plus 3/3 targeted coverage replay.
+- Phase 001B.3 Member Protection Record remains BLOCKED and owner-unaccepted.
+- Phase 001B.4 automatic final synchronization, Phase 001B.5 Virtual Last
+  Member, and later acceptance work remain on hold.
 
-## Finalized trust model
+## Phase 001B.3 evidence boundary
 
-- FinSync Ji is intended for trusted group members who personally know one another.
-- The canonical application is authoritative for integer-paise accounting, exhaustive financial pagination, capture completeness, reconciliation, historical protection and digest verification.
-- Firebase remains responsible for authenticated access, active-editor membership, account isolation, storage, structural shape, revision fencing, atomic transactions, cross-document binding and committed-record immutability.
-- No mandatory financial-head sequence, server verification cursor, Cloud Function, paid infrastructure or second financial engine was added.
-- The earlier feasibility probe remains retained evidence: ten direct chunk accesses passed and the eleventh failed. It is resolved by policy clarification, not by claiming extra server-side headroom.
+- The implementation is present in `memberProtection.ts`, `groupPublication.ts`,
+  `expenseWire.ts`, `firestore.rules` and the focused integration harness.
+- The prior authenticated 19/19 lifecycle regression is valid for its covered
+  lifecycle scenarios, but it did not prove member protection capture: the run
+  used the cloud-deletion-disabled denial branch.
+- With cloud deletion enabled, the capture harness first hit a missing-manifest
+  read denial at L1411. After the narrow missing-document read correction, it
+  remains blocked at 0/1 by a null-evaluation denial at manifest create at L1417.
+- The manifest data, owner profile, active target member, UID, generation,
+  revisions, digests and provenance were verified in that attempt. Compact
+  coverage reached the state, `validManifest`, member-existence and member-field
+  branches but did not localize the null.
+- Temporary `debug()` probes confirmed authentication/editor evaluation;
+  `firestore-debug.log` gave no finer trace; a clause-level probe exceeded the
+  Rules ten-local-variable limit. Probes were removed. No legitimate
+  create/denial pair, A–H capture result, exact Rules headroom or production
+  consumption is claimed.
 
-## Phase 001B.2 accepted evidence
+## Readiness audit result
 
-- Result: docs/audits/split-expenses/16-task-001b-phase-001b2-result.md.
-- Authenticated settlement matrix: 22/22 PASS.
-- Targeted Rules coverage replay: 3/3 PASS.
-- Creation, update, confirmation, rejection, reversal and soft deletion passed, including eligible changes in a group containing a departed member.
-- Protected amount/createdAt changes, participant reassignment, new departed participation, stale predecessors/revisions, mismatched receipts and duplicate/incomplete writes were denied.
-- Cloud/local integer-paise balances, financial revisions, receipts and outbox acknowledgement were checked.
-- Exact Rules expression headroom remains unmeasured; production deployment was not run.
+- `AI_STUDIO_INSTRUCTIONS.md` is now the concise primary entry point covering
+  product scope, source map, reading order, finalized policy, evidence limits,
+  blocker diagnostics, isolation and owner gates.
+- `docs/audits/AI_STUDIO_READINESS_AUDIT.md` records the static findings and
+  security/deployment inventory.
+- `AGENTS.md` now distinguishes permanent product requirements, Codex procedure,
+  AI Studio procedure, the authoritative repository and this lab.
+- `README.md` identifies this checkout as an independent lab and links the AI
+  Studio entry point.
+- `AGENTS.md` and `BUILD.md` label production deployment commands as
+  authoritative-repository-only and prohibited within this lab.
+- Written restrictions do not establish technical runtime isolation. Production
+  configuration remains in the source as reference material; any AI Studio
+  preview must first establish Firebase disconnection or explicit isolated
+  emulator configuration.
+- No tests, emulators, builds, dependency installation, source scans beyond the
+  targeted audit, deployment, production inspection or debugging were run.
 
-## Phase 001B.3 implementation
+## Known limitations and authorization boundary
 
-- src/services/firebase/memberProtection.ts performs deterministic documentId pagination of expenses and settlements, exhaustive decode/receipt checks, duplicate/malformed detection, member-specific retention, deterministic digests and bounded staging chunks.
-- Chunks target 700,000 UTF-8 JSON bytes and use a conservative 8,000,000 estimated-byte aggregate staging budget with a 2,048-byte per-write allowance and a 400-write ceiling. Oversized or failed capture aborts before revocation.
-- Member membershipGeneration is monotonic; protectionId is generation-specific. Re-invitation advances generation and clears the active binding without rewriting prior provenance.
-- expenseWire.ts adds an immutable protectedMemberIds allocation index. Rules use it to preserve departed amount/payer/split/deletion facts without iterating arrays or calculating balances.
-- groupPublication.ts captures before member.delete, rechecks the captured financial revision and staged manifest, then commits protection, member revocation, departed UID/slot indexes, group revision, receipt and account-scoped removal notice in one transaction.
-- firestore.rules adds manifest/chunk access isolation, staged/committed transitions, chunk immutability, generation/revision/receipt binding and atomic notice predicates.
-- Voluntary group.leave remains on the approved direct path; no automatic final synchronization or acknowledgement was added.
+- The trusted-group design keeps financial completeness and digest verification
+  in the canonical application; Firebase Rules are not a second accounting
+  engine. The accepted modified-client overpayment limitation remains.
+- Physical Android/Web testing, APK/AAB packaging, production Rules deployment,
+  Hosting deployment and measured production use remain NOT RUN.
+- Firebase client configuration and deploy-capable config files are retained as
+  product artifacts. Public client configuration does not authorize production
+  access; AI Studio may not use it to connect or deploy.
+- No subsequent implementation phase is authorized by this documentation
+  correction. Independent Phase 001B.3 diagnosis and correction is the next
+  task, subject to separate task authorization and runtime-isolation setup.
 
-## Verification
+## Changed documentation
 
-- Authenticated demo-finsync-isolated Auth/Firestore integration: PASS, 19/19, on loopback 127.0.0.1:9099 and 127.0.0.1:8085 with Android Studio JBR. This covered access isolation, revision fencing, settlement authorization/overpayment behavior, re-invitation, atomic removal/notice, terminal cleanup, Stage 1 publication, the existing 60-operation financial workload and paise reconciliation.
-- Group publication regression: PASS, 8/8, after correcting the outdated reinvitation assertion to preserve removedAt departure provenance while clearing deletedAt and active binding.
-- Expense wire regression: PASS, 3/3. Rules variant regression: PASS, 2/2.
-- Repository no-emit TypeScript: PARTIAL. Existing diagnostics remain in historical audit harnesses, including the retained feasibility audit; no changed runtime-source diagnostics were reported.
-- Phase 001B.2 evidence above was reused; its 22/22 authenticated scenarios and 3/3 coverage replay were not repeated.
-- The recorded 19/19 lifecycle run did not prove successful capture/finalization because its cloud-deletion-disabled branch intentionally denied removal. With the enabled flag, the same authenticated path first failed at the missing-manifest read (L1411); after the narrow missing-document read correction, the standalone capture harness remains BLOCKED at 0/1 on a null-evaluation denial at manifest create (L1417), despite verified manifest data, owner profile and active target member. The compact coverage endpoint shows the create path reached the state, manifest, member-existence and member-field branches; it does not identify the null-producing subexpression. Temporary `debug()` probes emitted successful authentication/editor evaluations, while `firestore-debug.log` provided no finer expression trace; a clause-level probe exceeded the Rules function ten-local-variable limit. All probes were removed and no legitimate create/denial pair or A–H capture result is claimed.
-- Physical Android/Web testing, APK/AAB packaging, production Rules deployment and measured production consumption: NOT RUN.
+- `AI_STUDIO_INSTRUCTIONS.md`
+- `AGENTS.md`
+- `DEVELOPMENT_HANDOFF.md`
+- `README.md`
+- `docs/audits/AI_STUDIO_READINESS_AUDIT.md`
 
-## Resource and limitations
+## NEXT TASK — Independent Phase 001B.3 diagnosis and correction using Google AI Studio
 
-- Protection reads/writes occur only for involuntary removal; ordinary financial publication adds no protection history, listener or polling.
-- Capture read cost scales with current financial heads and relevant receipts; retained storage scales with the removed member’s protected history.
-- The 700,000-byte target is an application payload bound, not a measured Firestore wire-size guarantee. The aggregate staging estimate is 8,000,000 bytes with 2,048 bytes per write; no successful representative request has yet been measured. Exact Rules headroom and production usage are not established.
-- Canonical application verification is stronger than the Firebase guarantee; the accepted trusted-group modified-client overpayment limitation remains.
-
-## Documentation
-
-- Phase result: docs/audits/split-expenses/17-task-001b-phase-001b3-result.md.
-- Evidence index, TASK_001B.md, ARCHITECTURE.md and GROUP_LIFECYCLE_POLICY.md now record the finalized trust model and implementation.
-- Run git diff --check before handoff completion.
-
-## NEXT TASK — Resolve Phase 001B.3 manifest-create Rules blocker
-
-Resolve the authenticated manifest-create null evaluation, rerun the focused capture matrix, and only then request owner acceptance. Do not begin Phase 001B.4 automatically.
+Independent Phase 001B.3 diagnosis and correction using Google AI Studio, subject
+to separate task authorization. Establish technical runtime isolation before
+executing any AI Studio preview. Do not begin Phase 001B.4 automatically.
