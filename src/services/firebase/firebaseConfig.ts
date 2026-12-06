@@ -10,7 +10,8 @@ import {
   persistentLocalCache,
   persistentMultipleTabManager,
 } from 'firebase/firestore';
-import { getAuth, type Auth } from 'firebase/auth';
+import { connectAuthEmulator, getAuth, type Auth } from 'firebase/auth';
+import { connectFirestoreEmulator } from 'firebase/firestore';
 import { getStorage, type FirebaseStorage } from 'firebase/storage';
 import {
   getRuntimeFirebaseEnvironment, firebaseEnvironmentDiagnostic,
@@ -21,6 +22,8 @@ let _app: FirebaseApp | null = null;
 let _auth: Auth | null = null;
 let _firestore: Firestore | null = null;
 let _storage: FirebaseStorage | null = null;
+let _authEmulatorConnected = false;
+let _firestoreEmulatorConnected = false;
 
 export function matchesFirebaseAppIdentity(
   app: Pick<FirebaseApp, 'options'>,
@@ -57,9 +60,16 @@ export function initFirebase(): FirebaseApp | null {
 export function getFirebaseAuth(): Auth | null {
   const app = initFirebase();
   if (!app) return null;
+  const environment = getRuntimeFirebaseEnvironment();
+  if (!environment.verified || !environment.emulator) return null;
   if (_auth) return _auth;
   try {
-    _auth = getAuth(app);
+    const auth = getAuth(app);
+    if (!_authEmulatorConnected) {
+      connectAuthEmulator(auth, `http://${environment.emulator.authHost}:${environment.emulator.authPort}`, { disableWarnings: true });
+      _authEmulatorConnected = true;
+    }
+    _auth = auth;
     return _auth;
   } catch (err) {
     console.warn('[FinSync:Firebase] Auth initialization failed:', err);
@@ -70,26 +80,32 @@ export function getFirebaseAuth(): Auth | null {
 export function getFirestoreDB(): Firestore | null {
   const environment = getRuntimeFirebaseEnvironment();
   const app = initFirebase();
-  if (!app || !environment.databaseId) return null;
+  if (!app || !environment.databaseId || !environment.emulator) return null;
   if (_firestore) return _firestore;
   try {
-    _firestore = initializeFirestore(app, {
+    const firestore = initializeFirestore(app, {
       localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }),
       experimentalAutoDetectLongPolling: true,
     }, environment.databaseId);
+    connectFirestoreEmulator(firestore, environment.emulator.firestoreHost, environment.emulator.firestorePort);
+    _firestoreEmulatorConnected = true;
+    _firestore = firestore;
     console.info('[FinSync:Firebase]', firebaseEnvironmentDiagnostic(environment));
     return _firestore;
   } catch (persistentErr: any) {
     try {
-      _firestore = initializeFirestore(app, {
+      const firestore = initializeFirestore(app, {
         localCache: memoryLocalCache(),
         experimentalAutoDetectLongPolling: true,
       }, environment.databaseId);
+      connectFirestoreEmulator(firestore, environment.emulator.firestoreHost, environment.emulator.firestorePort);
+      _firestoreEmulatorConnected = true;
+      _firestore = firestore;
       console.info('[FinSync:Firebase]', firebaseEnvironmentDiagnostic(environment));
       return _firestore;
     } catch (err: any) {
       console.error('[FinSync:Firebase] initializeFirestore failed:', err?.code || err?.message || persistentErr || err);
-      throw err;
+      return null;
     }
   }
 }
@@ -112,5 +128,5 @@ export function getFirebaseStorage(): FirebaseStorage | null {
 }
 
 export function isFirebaseAvailable(): boolean {
-  return initFirebase() !== null;
+  return initFirebase() !== null && (_authEmulatorConnected || _firestoreEmulatorConnected);
 }

@@ -28,6 +28,12 @@ export const PRODUCTION_OAUTH_CLIENT_ID = appletConfig.oAuthClientId || EXPECTED
 const LEGACY_REPOSITORY_NAME = 'finsync_group_repository';
 
 export type FirebaseEnvironmentName = 'production' | 'development' | 'offline';
+export interface FirebaseEmulatorConfig {
+  authHost: string;
+  authPort: number;
+  firestoreHost: string;
+  firestorePort: number;
+}
 export interface FirebaseEnvironment {
   name: FirebaseEnvironmentName;
   verified: boolean;
@@ -35,13 +41,58 @@ export interface FirebaseEnvironment {
   databaseId: string | null;
   appId: string | null;
   config: AppletFirebaseConfig | null;
+  emulator: FirebaseEmulatorConfig | null;
   reason: string | null;
 }
 
 const offline = (reason: string): FirebaseEnvironment => ({
   name: 'offline', verified: false, projectId: null, databaseId: null,
-  appId: null, config: null, reason,
+  appId: null, config: null, emulator: null, reason,
 });
+
+const LOOPBACK_HOSTS = new Set(['127.0.0.1', 'localhost']);
+
+function parsePort(value: string | undefined): number | null {
+  if (!value || !/^\d+$/.test(value)) return null;
+  const port = Number(value);
+  return Number.isInteger(port) && port > 0 && port <= 65535 ? port : null;
+}
+
+function resolveExplicitEmulatorConfig(env: Record<string, string | boolean | undefined>): {
+  config: FirebaseEmulatorConfig | null;
+  projectId: string | null;
+  reason: string | null;
+} {
+  const projectId = typeof env.VITE_FINSYNC_EMULATOR_PROJECT_ID === 'string'
+    ? env.VITE_FINSYNC_EMULATOR_PROJECT_ID.trim()
+    : '';
+  const authHost = typeof env.VITE_FINSYNC_EMULATOR_AUTH_HOST === 'string'
+    ? env.VITE_FINSYNC_EMULATOR_AUTH_HOST.trim()
+    : '';
+  const firestoreHost = typeof env.VITE_FINSYNC_EMULATOR_FIRESTORE_HOST === 'string'
+    ? env.VITE_FINSYNC_EMULATOR_FIRESTORE_HOST.trim()
+    : '';
+  const authPort = parsePort(typeof env.VITE_FINSYNC_EMULATOR_AUTH_PORT === 'string'
+    ? env.VITE_FINSYNC_EMULATOR_AUTH_PORT.trim()
+    : undefined);
+  const firestorePort = parsePort(typeof env.VITE_FINSYNC_EMULATOR_FIRESTORE_PORT === 'string'
+    ? env.VITE_FINSYNC_EMULATOR_FIRESTORE_PORT.trim()
+    : undefined);
+  const hasAnySetting = Boolean(projectId || authHost || firestoreHost || authPort || firestorePort);
+
+  if (!hasAnySetting) return { config: null, projectId: null, reason: null };
+  if (!/^demo-[a-z0-9][a-z0-9-]*$/i.test(projectId)) {
+    return { config: null, projectId: projectId || null, reason: 'Firebase emulator project must use an explicit demo-* project id.' };
+  }
+  if (!LOOPBACK_HOSTS.has(authHost) || !LOOPBACK_HOSTS.has(firestoreHost) || !authPort || !firestorePort) {
+    return { config: null, projectId, reason: 'Firebase emulator configuration must use loopback Auth/Firestore hosts and valid ports.' };
+  }
+  return {
+    projectId,
+    config: { authHost, authPort, firestoreHost, firestorePort },
+    reason: null,
+  };
+}
 
 const PLACEHOLDER_FIREBASE_PROJECTS = new Set([
   ['remixed', 'project', 'id'].join('-'),
@@ -122,6 +173,7 @@ export function resolveFirebaseEnvironment(
       databaseId: candidate.firestoreDatabaseId?.trim() || EXPECTED_PRODUCTION_DATABASE_ID,
       appId: candidate.appId!.trim(),
       config: candidate,
+      emulator: null,
       reason: null,
     };
   }
@@ -140,6 +192,7 @@ export function resolveFirebaseEnvironment(
       databaseId: candidate.firestoreDatabaseId?.trim() || EXPECTED_PRODUCTION_DATABASE_ID,
       appId: candidate.appId!.trim(),
       config: candidate,
+      emulator: null,
       reason: null,
     };
   }
@@ -157,7 +210,7 @@ export function resolveFirebaseEnvironment(
     // Keep the project-specific local namespace, but do not activate cloud access yet.
     return {
       name: 'development', verified: false, projectId, appId,
-      databaseId: FIRESTORE_DATABASE_ID, config: null,
+      databaseId: FIRESTORE_DATABASE_ID, config: null, emulator: null,
       reason: 'Development cloud access awaits scoped auth and legacy queue isolation.',
     };
   }
@@ -167,17 +220,6 @@ export function resolveFirebaseEnvironment(
 
 export function getRuntimeFirebaseEnvironment(): FirebaseEnvironment {
   const env = (import.meta as ImportMeta & { env?: Record<string, string | boolean | undefined> }).env;
-  const productionOverride: Partial<AppletFirebaseConfig> = {
-    projectId: typeof env?.VITE_FINSYNC_PROD_PROJECT_ID === 'string' ? env.VITE_FINSYNC_PROD_PROJECT_ID.trim() : undefined,
-    appId: typeof env?.VITE_FINSYNC_PROD_APP_ID === 'string' ? env.VITE_FINSYNC_PROD_APP_ID.trim() : undefined,
-    apiKey: typeof env?.VITE_FINSYNC_PROD_API_KEY === 'string' ? env.VITE_FINSYNC_PROD_API_KEY.trim() : undefined,
-    authDomain: typeof env?.VITE_FINSYNC_PROD_AUTH_DOMAIN === 'string' ? env.VITE_FINSYNC_PROD_AUTH_DOMAIN.trim() : undefined,
-    storageBucket: typeof env?.VITE_FINSYNC_PROD_STORAGE_BUCKET === 'string' ? env.VITE_FINSYNC_PROD_STORAGE_BUCKET.trim() : undefined,
-    messagingSenderId: typeof env?.VITE_FINSYNC_PROD_MESSAGING_SENDER_ID === 'string'
-      ? env.VITE_FINSYNC_PROD_MESSAGING_SENDER_ID.trim()
-      : undefined,
-    oAuthClientId: typeof env?.VITE_FINSYNC_PROD_OAUTH_CLIENT_ID === 'string' ? env.VITE_FINSYNC_PROD_OAUTH_CLIENT_ID.trim() : undefined,
-  };
   const developmentConfig: FirebaseOptions = {
     projectId: String(env?.VITE_FINSYNC_DEV_PROJECT_ID || ''),
     appId: String(env?.VITE_FINSYNC_DEV_APP_ID || ''),
@@ -189,7 +231,32 @@ export function getRuntimeFirebaseEnvironment(): FirebaseEnvironment {
   const nativePlatform = typeof window !== 'undefined' &&
     Boolean((window as typeof window & { Capacitor?: { isNativePlatform?: () => boolean } })
       .Capacitor?.isNativePlatform?.());
-  return resolveFirebaseEnvironment(String(env?.MODE || 'unconfigured'), developmentConfig, nativePlatform, productionOverride);
+  const mode = String(env?.MODE || 'unconfigured');
+  const emulator = resolveExplicitEmulatorConfig(env || {});
+
+  if (emulator.reason) return offline(emulator.reason);
+  if (emulator.config) {
+    const projectId = developmentConfig.projectId?.trim() || '';
+    if (projectId !== emulator.projectId || !hasValidProductionConfig(developmentConfig, false) ||
+        projectId === EXPECTED_PRODUCTION_PROJECT_ID) {
+      return offline('Explicit Firebase emulator endpoints require a complete non-production VITE_FINSYNC_DEV_* configuration matching the demo-* project.');
+    }
+    return {
+      name: 'development',
+      verified: true,
+      projectId,
+      databaseId: FIRESTORE_DATABASE_ID,
+      appId: developmentConfig.appId!.trim(),
+      config: developmentConfig,
+      emulator: emulator.config,
+      reason: null,
+    };
+  }
+
+  if (mode === 'production' || mode === 'finsync-production') {
+    return offline('Production Firebase is disabled in the AI Studio Lab.');
+  }
+  return offline('Firebase cloud access is disabled until an explicit isolated demo-* emulator configuration is provided.');
 }
 
 /** Production retains its original database; every other mode gets a separate namespace. */

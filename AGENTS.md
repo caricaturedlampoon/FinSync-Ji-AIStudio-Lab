@@ -34,6 +34,7 @@ These instructions apply to Codex, Gemini in Android Studio, Google AI Studio an
 - Do not provision Firebase resources, access production data, deploy Firestore Rules or Hosting, publish applications, install builds, create APK/AAB artifacts, or connect changes automatically to FinSync-Ji-Unified.
 - Tracked Firebase client configuration is public application configuration only; it is not a private credential and does not authorize production access. Keep service-account keys, tokens, signing material, personal data, local databases and private environment files out of Git.
 - Deployment-capable config and commands retained for product documentation are inert artifacts in this lab. No automatic deployment workflow is authorized. Reuse valid evidence and do not repeat completed workloads, builds, emulators or broad scans without a separately authorized focused task.
+- Lab runtime Firebase access is fail-closed: default and production modes are offline, and only explicit non-production `demo-*` loopback emulator configuration may initialize Auth/Firestore. This is a code-level safeguard; physical preview isolation remains a separate verification state.
 - The successful 19/19 lifecycle regression did not establish member protection capture. Phase 001B.3 remains BLOCKED at the authenticated manifest-create null evaluation described in the handoff and AI Studio instructions; do not present capture as accepted.
 
 ## Permanent development baseline and future development

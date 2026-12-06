@@ -147,6 +147,38 @@ configured for isolated loopback emulators. Do not connect production Firebase
 credentials, provision resources, deploy Rules or Hosting, or access production
 data.
 
+The lab runtime now fails closed by code: with no explicit emulator settings,
+the Vite preview is offline and does not initialize Firebase; production modes
+are rejected in this lab; incomplete or invalid emulator settings remain offline.
+Auth and Firestore are connected only after the explicit emulator endpoints are
+validated. This is code-level/static isolation evidence, not physical browser
+or preview verification.
+
+For an explicitly isolated preview, configure all values process-locally before
+starting the preview; do not commit them:
+
+```powershell
+$env:VITE_FINSYNC_EMULATOR_PROJECT_ID = 'demo-finsync-aistudio'
+$env:VITE_FINSYNC_EMULATOR_AUTH_HOST = '127.0.0.1'
+$env:VITE_FINSYNC_EMULATOR_AUTH_PORT = '9099'
+$env:VITE_FINSYNC_EMULATOR_FIRESTORE_HOST = '127.0.0.1'
+$env:VITE_FINSYNC_EMULATOR_FIRESTORE_PORT = '8085'
+$env:VITE_FINSYNC_DEV_PROJECT_ID = 'demo-finsync-aistudio'
+$env:VITE_FINSYNC_DEV_APP_ID = '1:123456789:web:aistudio-lab'
+$env:VITE_FINSYNC_DEV_API_KEY = 'aistudio-lab-emulator-key'
+$env:VITE_FINSYNC_DEV_AUTH_DOMAIN = 'demo-finsync-aistudio.firebaseapp.com'
+$env:VITE_FINSYNC_DEV_STORAGE_BUCKET = 'demo-finsync-aistudio.firebasestorage.app'
+$env:VITE_FINSYNC_DEV_MESSAGING_SENDER_ID = '123456789'
+```
+
+The emulator project must be an isolated `demo-*` project and Auth/Firestore
+must use the loopback endpoints above or another explicitly validated loopback
+pair. Missing, malformed or unavailable endpoints must leave the app offline;
+there is no production fallback. The lab `.firebaserc` also defaults to the
+non-production `demo-finsync-aistudio` project. Production deployment commands
+remain authoritative-repository-only reference procedures and are prohibited
+here.
+
 Use application-first financial verification. Rules protect authorization and
 structure; the canonical application must verify receipts, digests, complete
 capture, paise reconciliation and durable local persistence. Respect Firestore
@@ -155,5 +187,6 @@ Spark-plan limits and prefer zero new recurring reads and zero sync-only writes.
 Reuse valid evidence and do not repeat the existing 19/19 workload, 60-operation
 workload, full suites, builds, emulators or broad source scans unless a separately
 authorized task requires a focused repeat. Any later development phase needs
-separate owner authorization; the next task after this audit is owner review of
-the AI Studio readiness documentation.
+separate owner authorization. The next task is: import the experimental
+repository into Google AI Studio and authorize independent Phase 001B.3
+investigation.

@@ -6,9 +6,9 @@
 - Checkout: independent lab containing the imported shared Android/Web source,
   Firebase Rules/configuration, tests and retained audit evidence.
 - Branch: `main`.
-- HEAD and `origin/main`: `80f6f56eda285d5df5081c64f3a2397e776570a0`.
-- Worktree: clean at the start of this documentation-only audit; no staged,
-  unstaged or untracked changes were present.
+- Checkpoint before this task: `745a59504894292e4c945dc51fd3816de338a362`.
+- This task adds a lab-only runtime isolation safeguard; final commit and remote
+  checkpoint are recorded by the resulting Git history.
 - This repository is not the authoritative product repository and must not be
   synchronized with it. No commit, push, build, emulator, deployment, Firebase
   access, APK/AAB generation or runtime-source change occurred in this task.
@@ -25,11 +25,12 @@
 
 ## Current task and status
 
-- Active task: AI Studio readiness audit and documentation.
-- Scope classification: documentation-only; no Android, Web, Firebase Rules,
-  schema, test, dependency or deployment change is authorized.
-- Status: COMPLETE for the documentation task; readiness documentation reviewed
-  and accepted after these final corrections.
+- Active task: Technical Firebase isolation for AI Studio preview.
+- Scope classification: lab-only shared Firebase initialization/environment
+  safeguard plus documentation and deployment-default configuration; no Rules,
+  schema, financial logic, dependency or production change.
+- Status: IMPLEMENTED; focused static verification complete; runtime preview
+  verification remains NOT RUN.
 - Phase 001B.1 implementation is accepted; physical Android/Web acceptance is
   deferred to Phase 001B.6.
 - Phase 001B.2 implementation and isolated authenticated emulator verification
@@ -71,12 +72,21 @@
   Studio entry point.
 - `AGENTS.md` and `BUILD.md` label production deployment commands as
   authoritative-repository-only and prohibited within this lab.
-- Written restrictions do not establish technical runtime isolation. Production
-  configuration remains in the source as reference material; any AI Studio
-  preview must first establish Firebase disconnection or explicit isolated
-  emulator configuration.
-- No tests, emulators, builds, dependency installation, source scans beyond the
-  targeted audit, deployment, production inspection or debugging were run.
+- The lab runtime now fails closed by code: default and production-mode runtime
+  resolution returns offline; invalid or incomplete emulator configuration also
+  returns offline; only complete non-production `demo-*` configuration on
+  loopback Auth/Firestore endpoints is accepted.
+- Firebase Auth and Firestore initialization connect to the validated emulator
+  endpoints before returning services. The lab `.firebaserc` default is the
+  non-production `demo-finsync-aistudio` project; production deployment
+  commands remain explicit authoritative-repository-only reference procedures.
+- Focused static verification PASS: resolver/configuration guards, emulator
+  endpoint wiring and non-production Firebase CLI default were inspected.
+  Dynamic module smoke verification was not available because the checkout has
+  no usable local `tsx` loader; no emulator or preview was started.
+- Written restrictions and static safeguards do not establish physical runtime
+  isolation. Before any AI Studio preview, confirm Firebase disconnection or
+  explicitly configure isolated loopback emulators.
 
 ## Known limitations and authorization boundary
 
@@ -88,20 +98,24 @@
 - Firebase client configuration and deploy-capable config files are retained as
   product artifacts. Public client configuration does not authorize production
   access; AI Studio may not use it to connect or deploy.
-- No subsequent implementation phase is authorized by this documentation
-  correction. Independent Phase 001B.3 diagnosis and correction is the next
-  task, subject to separate task authorization and runtime-isolation setup.
+- Lab-specific safeguards must not be merged into the authoritative product
+  repository. Independent Phase 001B.3 diagnosis requires separate task
+  authorization after preview isolation is established.
 
 ## Changed documentation
 
+- `src/services/firebase/firebaseEnvironment.ts`
+- `src/services/firebase/firebaseConfig.ts`
+- `.firebaserc`
 - `AI_STUDIO_INSTRUCTIONS.md`
+- `BUILD.md`
 - `AGENTS.md`
 - `DEVELOPMENT_HANDOFF.md`
 - `README.md`
 - `docs/audits/AI_STUDIO_READINESS_AUDIT.md`
 
-## NEXT TASK — Independent Phase 001B.3 diagnosis and correction using Google AI Studio
+## NEXT TASK — Import the experimental repository into Google AI Studio and authorize independent Phase 001B.3 investigation
 
-Independent Phase 001B.3 diagnosis and correction using Google AI Studio, subject
-to separate task authorization. Establish technical runtime isolation before
-executing any AI Studio preview. Do not begin Phase 001B.4 automatically.
+Import the experimental repository into Google AI Studio and authorize
+independent Phase 001B.3 investigation. Establish technical runtime isolation
+before executing any AI Studio preview. Do not begin Phase 001B.4 automatically.

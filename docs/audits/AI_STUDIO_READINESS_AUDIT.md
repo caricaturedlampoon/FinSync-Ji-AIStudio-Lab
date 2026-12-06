@@ -32,11 +32,12 @@ repeated.
    and a clause-level probe exceeded the Rules ten-local-variable limit. Probes
    were removed. No A–H matrix, legitimate create/denial pair, exact Rules
    headroom or production-consumption claim is established.
-6. Public Firebase client configuration, `.firebaserc`, Firebase config and
-   deployment commands are present as product artifacts. They are not private
-   credentials and do not grant production access. No `.github` or `.codex`
-   automation directory or automatic deployment workflow is present. AI Studio
-   must not use the retained deploy-capable artifacts.
+6. Public Firebase client configuration, Firebase config and deployment
+   commands remain as product reference artifacts. They are not private
+   credentials and do not grant production access. The lab `.firebaserc` now
+   defaults to `demo-finsync-aistudio`; no `.github` or `.codex` automation
+   directory or automatic deployment workflow is present. AI Studio must not
+   use the retained production deploy procedures.
 7. No tracked private signing keys, service-account files, environment secrets,
    personal databases or APK/AAB artifacts were identified in the targeted
    inventory. Android `google-services.json` and Firebase applet configuration
@@ -56,11 +57,12 @@ For source orientation, start at `src/main.tsx`, `src/App.tsx`, `web/main.tsx`,
 ## Readiness conclusion
 
 The readiness documentation is reviewed and accepted after the final
-corrections. The lab is ready for an independently authorized Phase 001B.3
-diagnosis, but it is not implementation-accepted: the manifest-create Rules
-blocker and capture matrix remain unresolved. Written restrictions are not
-verified technical runtime isolation; before any AI Studio preview, establish
-Firebase disconnection or explicit isolated-emulator configuration. The next
-task is independent Phase 001B.3 diagnosis and correction using Google AI
-Studio, subject to separate task authorization. Phase 001B.4 and later remain
+corrections. The lab now has a code-level fail-closed safeguard: default and
+production-mode runtime resolution is offline, invalid emulator configuration
+is offline, and only explicit non-production `demo-*` loopback emulator
+configuration can initialize Auth/Firestore. This is static/code-level
+verification, not physical preview isolation. Before any AI Studio preview,
+confirm Firebase disconnection or explicitly configure isolated emulators. The
+next task is to import the experimental repository into Google AI Studio and
+authorize independent Phase 001B.3 investigation. Phase 001B.4 and later remain
 on hold.

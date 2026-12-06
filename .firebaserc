@@ -1,13 +1,11 @@
 {
   "projects": {
-    "default": "finsync-d4d73"
+    "default": "demo-finsync-aistudio"
   },
   "targets": {
-    "finsync-d4d73": {
+    "demo-finsync-aistudio": {
       "hosting": {
-        "group-web": [
-          "finsyncji"
-        ]
+        "group-web": ["finsyncji-ai-studio-lab"]
       }
     }
   },
