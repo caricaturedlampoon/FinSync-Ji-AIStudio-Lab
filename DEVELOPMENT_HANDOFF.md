@@ -6,9 +6,9 @@
 - Checkout: independent lab containing the imported shared Android/Web source,
   Firebase Rules/configuration, tests and retained audit evidence.
 - Branch: `main`.
-- Checkpoint before this task: `745a59504894292e4c945dc51fd3816de338a362`.
-- This task adds a lab-only runtime isolation safeguard; final commit and remote
-  checkpoint are recorded by the resulting Git history.
+- Current lab checkpoint: `67bd155966f3716dabf868c92b8893e76092bddf`.
+- This checkpoint contains the lab-only runtime isolation safeguard and its
+  focused static verification evidence.
 - This repository is not the authoritative product repository and must not be
   synchronized with it. No commit, push, build, emulator, deployment, Firebase
   access, APK/AAB generation or runtime-source change occurred in this task.
